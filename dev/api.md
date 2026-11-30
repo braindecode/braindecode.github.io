@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [aa94e8ac3ad978b10ce6c986a795579957f1d868](https://github.com/braindecode/braindecode/tree/aa94e8ac3ad978b10ce6c986a795579957f1d868)
+Source commit: [535a676bd790e0161c1fd183ec385e117176491f](https://github.com/braindecode/braindecode/tree/535a676bd790e0161c1fd183ec385e117176491f)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -950,9 +950,10 @@ Functions available in braindecode util module.
 
 `braindecode.util`:
 
-| [`set_random_seeds`](generated/braindecode.util.set_random_seeds.html#braindecode.util.set_random_seeds)(seed, cuda[, cudnn_benchmark])   | Set seeds for python random module numpy.random and torch.   |
-|-------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
-| [`resolve_montage_name`](generated/braindecode.util.resolve_montage_name.html#braindecode.util.resolve_montage_name)(name)                | Return the current MNE name for a standard montage.          |
+| [`set_random_seeds`](generated/braindecode.util.set_random_seeds.html#braindecode.util.set_random_seeds)(seed, cuda[, cudnn_benchmark])   | Set seeds for python random module numpy.random and torch.       |
+|-------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [`resolve_montage_name`](generated/braindecode.util.resolve_montage_name.html#braindecode.util.resolve_montage_name)(name)                | Return the current MNE name for a standard montage.              |
+| [`channel_type_of`](generated/braindecode.util.channel_type_of.html#braindecode.util.channel_type_of)(ch)                                 | Channel type of one `chs_info` dict, whichever dialect wrote it. |
 
 <a id="visualization"></a>
 
