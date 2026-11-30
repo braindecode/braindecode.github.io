@@ -317,12 +317,11 @@ repo_id = "braindecode/plot_bcic_iv_2a_moabb_cropped"
 try:
     from huggingface_hub import hf_hub_download
 
+    # Download before initialize(), which would discard the trained model
+    f_params = hf_hub_download(repo_id, "params.safetensors")
+    f_history = hf_hub_download(repo_id, "history.json")
     clf.initialize()
-    clf.load_params(
-        f_params=hf_hub_download(repo_id, "params.safetensors"),
-        f_history=hf_hub_download(repo_id, "history.json"),
-        use_safetensors=True,
-    )
+    clf.load_params(f_params=f_params, f_history=f_history, use_safetensors=True)
 except Exception as exc:
     warnings.warn(
         f"Could not load pretrained checkpoint from {repo_id} ({exc}); "
@@ -342,7 +341,28 @@ except Exception as exc:
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from matplotlib.lines import Line2D
+
+BLUE, GREY, INK = "#0072B2", "#7F7F7F", "#14181F"
+
+plt.rcdefaults()  # importing MOABB applies seaborn's "whitegrid" style globally
+plt.rcParams.update(
+    {
+        "figure.facecolor": "white",
+        "axes.facecolor": "white",
+        "font.family": "sans-serif",
+        "font.size": 10,
+        "axes.labelsize": 10,
+        "axes.titlesize": 10.5,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "axes.linewidth": 0.8,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "xtick.direction": "out",
+        "ytick.direction": "out",
+        "legend.frameon": False,
+    }
+)
 
 # Extract loss and accuracy values for plotting from history object
 results_columns = ["train_loss", "valid_loss", "train_accuracy", "valid_accuracy"]
@@ -351,41 +371,57 @@ df = pd.DataFrame(
     columns=results_columns,
     index=clf.history[:, "epoch"],
 )
+df[["train_accuracy", "valid_accuracy"]] *= 100  # fractions to percent
 
-# get percent of misclass for better visual comparison to loss
-df = df.assign(
-    train_misclass=100 - 100 * df.train_accuracy,
-    valid_misclass=100 - 100 * df.valid_accuracy,
+
+def label_curve_ends(ax, ends, min_gap=0.07):
+    """Write each curve's name after its last point, keeping names apart."""
+    y_min, y_max = ax.get_ylim()
+    gap = min_gap * (y_max - y_min)
+    (low_name, (low_y, _)), (high_name, (high_y, _)) = sorted(
+        ends.items(), key=lambda item: item[1][0]
+    )
+    if high_y - low_y < gap:
+        middle = (high_y + low_y) / 2
+        low_y, high_y = middle - gap / 2, middle + gap / 2
+    for name, y in [(low_name, low_y), (high_name, high_y)]:
+        ax.text(
+            df.index[-1] + 0.02 * len(df),
+            y,
+            name,
+            color=ends[name][1],
+            va="center",
+            fontweight="bold",
+        )
+
+
+fig, (ax_loss, ax_acc) = plt.subplots(1, 2, figsize=(8, 3.2), sharex=True)
+
+# Four balanced classes: a random guess is right 25 % of the time
+ax_acc.axhline(25, color=GREY, ls="--", lw=0.9)
+ax_acc.text(
+    df.index[-1], 23, "Chance (25%)", color=GREY, fontsize=8.5, ha="right", va="top"
 )
+ax_acc.set_ylim(0, 100)
+ax_acc.set_yticks([0, 25, 50, 75, 100])
 
-fig, ax1 = plt.subplots(figsize=(8, 3))
-df.loc[:, ["train_loss", "valid_loss"]].plot(
-    ax=ax1, style=["-", ":"], marker="o", color="tab:blue", legend=False, fontsize=14
-)
-
-ax1.tick_params(axis="y", labelcolor="tab:blue", labelsize=14)
-ax1.set_ylabel("Loss", color="tab:blue", fontsize=14)
-
-ax2 = ax1.twinx()  # instantiate a second axes that shares the same x-axis
-
-df.loc[:, ["train_misclass", "valid_misclass"]].plot(
-    ax=ax2, style=["-", ":"], marker="o", color="tab:red", legend=False
-)
-ax2.tick_params(axis="y", labelcolor="tab:red", labelsize=14)
-ax2.set_ylabel("Misclassification Rate [%]", color="tab:red", fontsize=14)
-ax2.set_ylim(ax2.get_ylim()[0], 85)  # make some room for legend
-ax1.set_xlabel("Epoch", fontsize=14)
-
-# where some data has already been plotted to ax
-handles = []
-handles.append(
-    Line2D([0], [0], color="black", linewidth=1, linestyle="-", label="Train")
-)
-handles.append(
-    Line2D([0], [0], color="black", linewidth=1, linestyle=":", label="Valid")
-)
-plt.legend(handles, [h.get_label() for h in handles], fontsize=14)
-plt.tight_layout()
+for ax, metric, letter, title, ylabel in [
+    (ax_loss, "loss", "A", "Cross-entropy loss", "Loss"),
+    (ax_acc, "accuracy", "B", "Classification accuracy", "Accuracy (%)"),
+]:
+    ends = {}
+    for split, color in [("Train", GREY), ("Valid", BLUE)]:
+        values = df[f"{split.lower()}_{metric}"]
+        ax.plot(df.index, values, color=color, lw=1.8)
+        ends[split] = (values.iloc[-1], color)
+    label_curve_ends(ax, ends)
+    ax.set_title(f"{letter}  {title}", loc="left", fontweight="bold", color=INK)
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel(ylabel)
+    ax.grid(axis="y", color="#EAEAEA", lw=0.7)
+    ax.set_axisbelow(True)
+    ax.xaxis.set_major_locator(plt.MaxNLocator(4, integer=True))
+fig.tight_layout()
 
 ######################################################################
 # Plot Confusion Matrix
@@ -404,9 +440,208 @@ sorted_items = sorted(label_dict.items(), key=lambda kv: kv[1])
 labels = [k for k, _ in sorted_items]
 class_ids = [v for _, v in sorted_items]
 
+fig, ax = plt.subplots(figsize=(4.4, 3.8))
+# Each row sums to 100 %: the share of a true class given to each prediction
 ConfusionMatrixDisplay.from_predictions(
-    y_true, y_pred, labels=class_ids, display_labels=labels
+    y_true,
+    y_pred,
+    labels=class_ids,
+    display_labels=[label.replace("_", " ") for label in labels],
+    normalize="true",
+    values_format=".0%",
+    cmap="Blues",
+    colorbar=False,
+    ax=ax,
 )
+ax.set_xlabel("Predicted class")
+ax.set_ylabel("True class")
+fig.tight_layout()
+
+######################################################################
+# .. _cropped-inference:
+#
+# Predict whole trials
+# --------------------
+#
+# The confusion matrix above counts windows. Each trial is cut into
+# overlapping windows, and the network gives one prediction per crop of
+# each window. To look at a whole trial, we put its windows back together
+# in time. Where two windows overlap, we keep the predictions of the
+# earlier window.
+#
+# Three functions of :mod:`braindecode.training` do this. Each one takes
+# the trained network, ``clf.module_``, and windows in recording order.
+#
+# - :func:`~braindecode.training.predict_trials` returns all trials at
+#   once.
+# - :func:`~braindecode.training.iter_trial_predictions` yields one trial
+#   at a time, so memory holds one trial instead of all of them.
+# - :func:`~braindecode.training.iter_trial_prediction_chunks` yields each
+#   trial in chunks of at most ``windows_per_chunk`` windows. Its memory
+#   does not grow with the trial length, which matters when one trial is a
+#   whole recording.
+#
+# We take the first four trials of the evaluation session, so this part
+# only runs inference on a few windows.
+
+import numpy as np
+from torch.utils.data import Subset
+
+metadata = valid_set.get_metadata()
+# A trial starts at each window whose index within the trial is 0
+trial_starts = np.flatnonzero(metadata["i_window_in_trial"].to_numpy() == 0)
+n_trials = 4
+few_trials = Subset(valid_set, range(trial_starts[n_trials]))
+print(f"{n_trials} trials, {len(few_trials)} windows")
+
+######################################################################
+# ``predict_trials`` stacks the trials into an array of shape
+# ``(n_trials, n_classes, n_predictions)`` and returns one target per
+# trial. ``clf.predict_trials(few_trials)`` gives the same result.
+
+from braindecode.training import predict_trials
+
+trial_preds, trial_targets = predict_trials(
+    clf.module_, few_trials, batch_size=batch_size
+)
+print(trial_preds.shape, trial_targets)
+
+######################################################################
+# ``iter_trial_predictions`` is a generator. It puts the network in eval
+# mode when it starts, and restores the training flag of every layer once
+# it is exhausted or closed. We only need the first trial. A ``break`` or
+# a single ``next`` would leave the generator suspended, with the network
+# still in eval mode, so we wrap it in :func:`contextlib.closing`. The
+# generator is closed at the end of the ``with`` block.
+
+from contextlib import closing
+
+from braindecode.training import iter_trial_predictions
+
+with closing(
+    iter_trial_predictions(clf.module_, few_trials, batch_size=batch_size)
+) as trials:
+    trial_pred, trial_target = next(trials)
+
+######################################################################
+# Each prediction comes from one crop, and we place it at the time of the
+# crop's last sample. The network outputs logits, so we apply a softmax
+# over the classes to plot probabilities.
+
+crop_size = n_times - n_preds_per_input + 1  # receptive field, in samples
+# Time of the last sample of each crop, in seconds after the cue
+pred_times = (
+    trial_start_offset_seconds
+    + (crop_size - 1 + np.arange(trial_pred.shape[1])) / sfreq
+)
+true_class = int(trial_target)
+class_names = [label.replace("_", " ") for label in labels]
+colors = ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]  # Okabe-Ito
+
+
+def plot_class_probabilities(ax, times, logits):
+    """Plot the probability of each class over time, named at the line's end."""
+    probas = torch.from_numpy(logits).softmax(dim=0).numpy()
+    # Keep the end labels at least 0.09 apart so that close lines stay readable
+    label_y = probas[:, -1].copy()
+    order = np.argsort(label_y)
+    for below, above in zip(order[:-1], order[1:]):
+        label_y[above] = max(label_y[above], label_y[below] + 0.09)
+    for class_id, name in enumerate(class_names):
+        is_true = class_id == true_class
+        ax.plot(
+            times, probas[class_id], color=colors[class_id], lw=2.5 if is_true else 1.2
+        )
+        ax.text(
+            times[-1] + 0.03,
+            label_y[class_id],
+            f"{name} (true class)" if is_true else name,
+            color=colors[class_id],
+            va="center",
+        )
+    # Reference lines: the target of the true class and the chance level
+    ax.axhline(1, color=colors[true_class], lw=1, ls="--")
+    ax.text(times[0] + 0.03, 1.01, "target of the true class", color=colors[true_class])
+    ax.axhline(1 / n_classes, color=GREY, lw=0.9, ls="--")
+    ax.text(
+        times[0] + 0.03,
+        1 / n_classes + 0.02,
+        f"Chance ({1 / n_classes:.0%})",
+        color=GREY,
+    )
+    ax.set(xlim=(times[0], times[-1]), ylim=(0, 1.1), ylabel="Probability")
+    ax.set_xlabel("Time of the crop's last sample after the cue (s)")
+    ax.spines[["top", "right"]].set_visible(False)
+
+
+# sphinx_gallery_thumbnail_number = 3
+fig, ax = plt.subplots(figsize=(7, 3), layout="constrained")
+plot_class_probabilities(ax, pred_times, trial_pred)
+ax.set_title("A  First test trial", loc="left", fontweight="bold", color=INK)
+
+######################################################################
+# ``iter_trial_prediction_chunks`` cuts each trial into chunks of at most
+# ``windows_per_chunk`` windows. Each chunk records its trial and its
+# ``prediction_start``, the offset of its first prediction within the
+# trial's predictions. This offset counts predictions. It is not a sample
+# index of the recording. With ``windows_per_chunk=1``, each window of the
+# trial gives one chunk.
+
+from braindecode.training import iter_trial_prediction_chunks
+
+with closing(
+    iter_trial_prediction_chunks(
+        clf.module_, few_trials, windows_per_chunk=1, batch_size=batch_size
+    )
+) as chunks:
+    first_trial = []
+    for chunk in chunks:
+        if chunk.trial_index > 0:
+            break
+        first_trial.append(chunk)
+
+for chunk in first_trial:
+    print(
+        f"trial {chunk.trial_index}, prediction_start {chunk.prediction_start}, "
+        f"prediction shape {chunk.prediction.shape}"
+    )
+assembled = np.concatenate([chunk.prediction for chunk in first_trial], axis=1)
+max_abs_diff = np.abs(assembled - trial_pred).max()
+print(f"Max abs difference to iter_trial_predictions: {max_abs_diff}")
+
+######################################################################
+# We plot the same trial from its chunks and shade each chunk. Put back
+# together, the chunks give the trial of panel A. The largest
+# absolute difference, printed above, is 0.0 on CPU.
+
+fig, ax = plt.subplots(figsize=(7, 3), layout="constrained")
+for i_chunk, chunk in enumerate(first_trial):
+    first = chunk.prediction_start
+    last = first + chunk.prediction.shape[1] - 1
+    # Span from half a sample before the first prediction to half after the last
+    start, stop = pred_times[first] - 0.5 / sfreq, pred_times[last] + 0.5 / sfreq
+    ax.axvspan(start, stop, color=["0.9", "0.96"][i_chunk % 2], lw=0)
+    # Chunk name above the axes: x in seconds, y in axes coordinates
+    ax.text(
+        (start + stop) / 2,
+        1.0,
+        f"Chunk {i_chunk}",
+        ha="center",
+        va="bottom",
+        transform=ax.get_xaxis_transform(),
+    )
+plot_class_probabilities(ax, pred_times, assembled)
+ax.set_title(
+    "B  Same trial, rebuilt from its chunks",
+    loc="left",
+    fontweight="bold",
+    color=INK,
+    pad=16,
+)
+
+######################################################################
+# The API reference of each function gives the details, such as the
+# accepted ``loader_kwargs`` and the shape of the returned targets.
 
 ##########################################################################
 #

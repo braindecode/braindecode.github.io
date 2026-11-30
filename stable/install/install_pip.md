@@ -1,10 +1,10 @@
-Braindecode package version: 2.0.0
+Braindecode package version: 2.1.0
 
-Documentation scope: https://braindecode.org/dev/
+Documentation scope: https://braindecode.org/stable/
 
-Source commit: [64888d7debfaedb9367593c6a585db779719a420](https://github.com/braindecode/braindecode/tree/64888d7debfaedb9367593c6a585db779719a420)
+Source commit: [9f43600a0105f047cd853fc1e59e5655e2fd55de](https://github.com/braindecode/braindecode/tree/9f43600a0105f047cd853fc1e59e5655e2fd55de)
 
-Canonical HTML: [Installation from PyPI](https://braindecode.org/dev/install/install_pip.html)
+Canonical HTML: [Installation from PyPI](https://braindecode.org/stable/install/install_pip.html)
 
 ---
 
@@ -14,7 +14,7 @@ Canonical HTML: [Installation from PyPI](https://braindecode.org/dev/install/ins
 
 # Installing from PyPI
 
-Braincode can be installed via pip from [PyPI](https://pypi.org/project/braindecode).
+Braindecode can be installed via pip from [PyPI](https://pypi.org/project/braindecode).
 
 #### NOTE
 We recommend the most updated version of pip to install from PyPI.
@@ -28,14 +28,14 @@ pip install braindecode
 Braindecode can also be installed along [MOABB](https://moabb.neurotechx.com) to download open datasets:
 
 ```bash
-pip install braindecode[moabb]
+pip install "braindecode[moabb]"
 ```
 
 Braindecode can also be installed with all optional dependencies for testing and
 documentation building:
 
 ```bash
-pip install braindecode[all]
+pip install "braindecode[all]"
 ```
 
 To use the potential of the deep learning modules PyTorch with GPU, we recommend the

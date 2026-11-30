@@ -57,8 +57,8 @@ brings a language-model dependency stack, but no language model or pretrained
 SAE is used here. The REVE-base weights (``brain-bzh/reve-base``, about
 277 MB) are downloaded from the Hugging Face Hub the first time the example
 runs. They are distributed under the REVE Responsible Use License, which you
-accept by downloading them. REVE's electrode position bank is a small file
-that is cached in the MNE data directory.
+accept by downloading them. REVE's electrode position bank needs no download:
+it is built from MNE's standard montages.
 
 .. contents:: This example covers:
    :local:
@@ -104,14 +104,13 @@ from braindecode.preprocessing import (
 from braindecode.util import set_random_seeds
 
 ######################################################################
-# The figures use the colors of the Braindecode documentation: the result
-# in blue, the native model in ink, controls in muted slate, and the
-# pretrained blocks that finish an edited forward pass (and the other
-# classes' feature sets) in red.
+# The figures use the Okabe-Ito colors: the result in blue, the native model
+# in ink, controls in grey, and the pretrained blocks that finish an edited
+# forward pass (and the other classes' feature sets) in vermilion.
 
-INK, ACCENT, SUBTLE, RED = "#14181f", "#3a6c97", "#5e6878", "#b5332e"
-MUTED = (0.37, 0.41, 0.47, 0.45)  # SUBTLE at 45% opacity
-BLUES = LinearSegmentedColormap.from_list("blues", ["white", "#dde7f0", ACCENT])
+INK, ACCENT, SUBTLE, RED = "#14181F", "#0072B2", "#7F7F7F", "#D55E00"
+MUTED = "#B0B0B0"
+BLUES = LinearSegmentedColormap.from_list("blues", ["white", "#cce3f0", ACCENT])
 DIVERGE = LinearSegmentedColormap.from_list("diverge", [RED, "white", ACCENT])
 # sphinx_gallery_start_ignore
 plt.rcParams.update(
@@ -124,17 +123,18 @@ plt.rcParams.update(
         "axes.titlelocation": "left",
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.edgecolor": "#d6d9de",
-        "axes.labelcolor": SUBTLE,
+        "axes.edgecolor": INK,
+        "axes.linewidth": 0.8,
+        "axes.labelcolor": INK,
         "axes.grid": True,
         "axes.grid.axis": "y",
         "axes.axisbelow": True,
-        "grid.color": "#e6e8eb",
-        "xtick.color": "#d6d9de",
-        "ytick.color": "#d6d9de",
-        "xtick.labelcolor": SUBTLE,
-        "ytick.labelcolor": SUBTLE,
-        "ytick.major.size": 0,
+        "grid.color": "#EAEAEA",
+        "grid.linewidth": 0.7,
+        "xtick.direction": "out",
+        "ytick.direction": "out",
+        "xtick.major.width": 0.8,
+        "ytick.major.width": 0.8,
     }
 )
 # sphinx_gallery_end_ignore
@@ -310,8 +310,8 @@ print(f"REVE-base: {n_params / 1e6:.1f} M parameters, {n_blocks} blocks")
 # output is cached. The SAE reads and edits the stream at block 18
 # (blue), in one of two ways: the first test replaces the tokens by their
 # reconstruction, and the second takes away only the decoded contribution of
-# the removed features. ``run_blocks`` then applies only the red blocks
-# again, once per edit. The lower panel shows why a hook cannot do this: what a
+# the removed features. ``run_blocks`` then applies only the vermilion blocks
+# again, once per edit. Panel B shows why a hook cannot do this: what a
 # submodule returns is the update, and the stream itself only exists in the
 # loop. After training the head, we check that ``run_blocks`` reproduces
 # ``model(x)``.
@@ -390,10 +390,7 @@ ax.text(
     color=ACCENT,
 )
 ax.set(xlim=(-2.8, n_blocks + 3.7), ylim=(-3.15, 1.1))
-ax.set_title(
-    f"The SAE reads the tokens after block {block}, and run_blocks finishes the "
-    "forward pass from its edit"
-)
+ax.set_title("A  Where the SAE reads and edits the stream", color=INK)
 ax.axis("off")
 
 steps = ("stream b-1", "Attention", "+", "FeedForward", "+", "stream b")
@@ -426,27 +423,30 @@ ax_block.text(
     color=SUBTLE,
 )
 ax_block.set(xlim=(-1, 11), ylim=(-1.3, 0.9))
-ax_block.set_title("Inside block b: x = attn(x) + x, then x = ff(x) + x")
+ax_block.set_title("B  Inside block b", color=INK)
 ax_block.axis("off")
 
 
 def token_streams(x, keep, batch_size=32):
     """Map stream index to tokens; 0 enters block 1 and ``b`` leaves block ``b``."""
     kept = {index: [] for index in keep}
-    with torch.no_grad():
+    with torch.inference_mode():
         for batch in x.split(batch_size):
             streams = model(batch, return_output=True)
             for index in keep:
-                kept[index].append(streams[index])
+                kept[index].append(streams[index].clone())
     return {index: torch.cat(parts) for index, parts in kept.items()}
 
 
-def run_blocks(tokens, first):
+def run_blocks(tokens, first, batch_size=32):
     """Apply blocks ``first`` to 22 (counted from 1), then the head."""
-    for attn, ff in model.transformer.layers[first - 1 :]:
-        tokens = attn(tokens) + tokens
-        tokens = ff(tokens) + tokens
-    return model.final_layer(tokens)
+    parts = []
+    for batch in tokens.split(batch_size):
+        for attn, ff in model.transformer.layers[first - 1 :]:
+            batch = attn(batch) + batch
+            batch = ff(batch) + batch
+        parts.append(model.final_layer(batch))
+    return torch.cat(parts)
 
 
 ######################################################################
@@ -475,6 +475,7 @@ head = EEGClassifier(
     optimizer=torch.optim.AdamW,
     optimizer__lr=1e-3,
     optimizer__weight_decay=0.1,
+    optimizer__foreach=False,
     batch_size=len(x_fit),
     max_epochs=300,
     train_split=None,
@@ -486,7 +487,7 @@ head.fit(fit_tokens[n_blocks], y_fit)
 model.requires_grad_(False).eval()
 
 val_pred = head.predict(val_tokens[n_blocks])
-with torch.no_grad():
+with torch.inference_mode():
     baseline_logits = model.final_layer(test_tokens[n_blocks])
     difference = run_blocks(test_tokens[block][:8], block + 1) - model(x_test[:8])
 baseline_pred = baseline_logits.argmax(1).numpy()
@@ -513,7 +514,7 @@ print(
 # figure shows the complement, the share of decisions that change, with the
 # block the SAE reads in blue.
 
-with torch.no_grad():
+with torch.inference_mode():
     unchanged = np.array(
         [
             accuracy_score(val_pred, run_blocks(val_tokens[b - 1], b + 1).argmax(1))
@@ -551,13 +552,11 @@ ax.set(
 )
 ax.yaxis.set_major_formatter("{x:.0%}")
 ax.tick_params(axis="x", length=0)
-fig.suptitle(
-    f"Skipping a single block changes {changed.min():.0%} to {changed.max():.0%} of "
-    f"the validation decisions (block {blocks[changed.argmax()]} the most)",
-    x=0.01,
-    ha="left",
-)
 plt.show()
+print(
+    f"Skipping a single block changes {changed.min():.0%} to {changed.max():.0%} of "
+    f"the validation decisions (block {blocks[changed.argmax()]} the most)"
+)
 
 ######################################################################
 # No block can be skipped without changing some decisions. When we ran this
@@ -628,12 +627,12 @@ print(f"Fit tokens: {tuple(fit_rows.shape)} ({n_tokens} per window)")
 # iterator of tensor batches; its own activation store needs a language
 # model, so a three-line generator samples fit tokens with replacement. We
 # learn 4096 features (eight times the token width) with at most ``k=32``
-# active per token, for 3000 updates on batches of 256 tokens. A copy made
+# active per token, for 1200 updates on batches of 512 tokens. A copy made
 # before training serves as an untrained control with the same
 # initialization.
 
-batch_size = 256
-n_updates = 3000
+batch_size = 512
+n_updates = 1200
 k_active = 32
 
 torch.manual_seed(20240205)
@@ -665,8 +664,8 @@ SAETrainer(
         train_batch_size_samples=batch_size,
         device="cpu",
         autocast=False,
-        lr=1e-3,
-        lr_end=1e-4,
+        lr=1.4e-3,
+        lr_end=1.4e-4,
         logger=LoggingConfig(log_to_wandb=False),
         n_checkpoints=0,
         save_final_checkpoint=False,
@@ -689,7 +688,7 @@ _ = sae.eval()
 # the fit tokens, averaged per window, are kept for the analyses below.
 
 to_windows = "(window token) feature -> window feature"
-with torch.no_grad():
+with torch.inference_mode():
     test_codes = sae.encode(test_scaled)
     reconstructions = {
         "trained": sae.decode(test_codes),
@@ -725,12 +724,19 @@ substituted_tokens = {
     f"{name} SAE": (rows * std + mean).reshape(test_tokens[block].shape)
     for name, rows in reconstructions.items()
 }
-substituted_tokens["tokens := fit mean"] = mean.expand(test_tokens[block].shape)
-with torch.no_grad():
+with torch.inference_mode():
     substituted_pred = {
         name: run_blocks(tokens, block + 1).argmax(1).numpy()
         for name, tokens in substituted_tokens.items()
     }
+    # Every test window receives the identical fit-mean token matrix, so one
+    # forward pass through blocks 19-22 suffices for all test windows.
+    mean_window_logits = run_blocks(
+        mean[None, None].expand(1, n_tokens, d_in), block + 1
+    )
+    substituted_pred["tokens := fit mean"] = (
+        mean_window_logits.expand(len(x_test), -1).argmax(1).numpy()
+    )
 print(f"{'substitution':>22s}  bal. acc.  agreement")
 print(
     f"{'none (native model)':>22s}  {balanced_accuracy_score(y_test, baseline_pred):9.1%}  {1.0:9.1%}"
@@ -746,7 +752,7 @@ for name, pred in substituted_pred.items():
 # model (black) uses the exact tokens, the trained SAE (blue) is the result
 # and the two controls (grey) show what an uninformative substitute costs.
 # For the mean tokens, the FVU is the error of predicting zero in the
-# standardized coordinates. The vertical line marks chance (25%).
+# standardized coordinates. The dashed line marks chance (25%).
 
 predictions = {"native model": baseline_pred, **substituted_pred}
 zero = torch.zeros_like(test_scaled)  # the fit mean, in standardized coordinates
@@ -767,6 +773,7 @@ panels = (
 )
 fig, axes = plt.subplots(1, 3, figsize=(10, 2.5), sharey=True)
 for column, (ax, title) in enumerate(zip(axes, panels)):
+    title = f"{'ABC'[column]}  {title}"
     values = [score[column] for score in scores.values()]
     top = max(1.0, *values)
     ax.barh(list(scores), values, height=0.6, color=[INK, ACCENT, MUTED, MUTED])
@@ -782,6 +789,7 @@ for column, (ax, title) in enumerate(zip(axes, panels)):
         )
     ax.set(title=title, xlim=(0, top * 1.3), xticks=[])
     ax.spines[["left", "bottom"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
     ax.grid(False)
 for i, (name, pred) in enumerate(predictions.items()):
     if len(np.unique(pred)) == 1:  # a control that predicts a single class
@@ -795,30 +803,30 @@ for i, (name, pred) in enumerate(predictions.items()):
         )
 axes[0].invert_yaxis()
 axes[0].get_yticklabels()[1].set(color=INK, weight="bold")
-axes[1].axvline(1 / len(LABELS), color=INK, lw=0.8, ls=":")
-axes[1].text(1 / len(LABELS), 3.6, " chance", fontsize=7.5, color=SUBTLE, va="center")
-controls = max(score[2] for score in list(scores.values())[2:])
-fig.suptitle(
-    f"The SAE reconstruction keeps {scores['trained SAE'][2]:.0%} of test decisions; "
-    f"the untrained SAE and mean tokens keep at most {controls:.0%}",
-    x=0.01,
-    ha="left",
+axes[1].axvline(1 / len(LABELS), color=SUBTLE, lw=0.9, ls="--")
+axes[1].text(
+    1 / len(LABELS), 3.6, " Chance (25%)", fontsize=7.5, color=SUBTLE, va="center"
 )
 plt.show()
+controls = max(score[2] for score in list(scores.values())[2:])
+print(
+    f"The SAE reconstruction keeps {scores['trained SAE'][2]:.0%} of test decisions; "
+    f"the untrained SAE and mean tokens keep at most {controls:.0%}"
+)
 
 ######################################################################
-# When we ran this example, the reconstruction kept 86% of the test
-# decisions (72% balanced accuracy, against 76% for the native model),
-# although its FVU was 0.376. Both controls fell to chance and predicted a
+# When we ran this example, the reconstruction kept 85% of the test
+# decisions (73% balanced accuracy, against 76% for the native model),
+# although its FVU was 0.379. Both controls fell to chance and predicted a
 # single class, so their 34% agreement is only the share of that class among
 # the native predictions. The dictionary thus passes the first test: what
 # blocks 19–22 and the head need is largely preserved by the reconstruction.
 #
-# The confusion matrices show which decisions change. On the left, the
-# native model against the true test labels. On the right, the native
+# The confusion matrices show which decisions change. Panel A shows the
+# native model against the true test labels. Panel B shows the native
 # predictions against the predictions with the trained SAE's reconstruction:
 # its diagonal holds the unchanged decisions, whose share is the agreement
-# above, and the title counts the others.
+# above, and the printed line counts the others.
 
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 4))
 for ax, (reference, pred) in zip(
@@ -838,24 +846,23 @@ for ax, (reference, pred) in zip(
         text.set_color("white" if value > 0.8 * matrix.max() else INK)
     ax.grid(False)
     ax.spines[:].set_visible(False)
+    ax.tick_params(length=0)
 axes[0].set(
-    title=f"Native model: {scores['native model'][1]:.1%} balanced accuracy",
+    title="A  Native model",
     xlabel="Predicted class",
     ylabel="True class",
 )
 axes[1].set(
-    title=f"Trained SAE at block {block}: {scores['trained SAE'][2]:.1%} unchanged",
+    title=f"B  Trained SAE at block {block}",
     xlabel="Prediction with reconstruction",
     ylabel="Native prediction",
 )
-changes = display.confusion_matrix * (1 - np.eye(len(LABELS), dtype=int))
-fig.suptitle(
-    f"{changes.sum()} of {len(y_test)} test decisions change with the SAE, "
-    f"{changes.sum(0).max()} of them to {pretty[changes.sum(0).argmax()]}",
-    x=0.01,
-    ha="left",
-)
 plt.show()
+changes = display.confusion_matrix * (1 - np.eye(len(LABELS), dtype=int))
+print(
+    f"{changes.sum()} of {len(y_test)} test decisions change with the SAE, "
+    f"{changes.sum(0).max()} of them to {pretty[changes.sum(0).argmax()]}"
+)
 
 ######################################################################
 # Selecting class features on the fit windows
@@ -892,8 +899,8 @@ for label, features in zip(LABELS, selected):
 # its test-session code over the four patches and show the mean over the test
 # trials of that class *minus* the mean over the other test trials: blue
 # channels are where the feature fires more for its class. Each map has its
-# own symmetric color scale, in code units; its limit and the peak channel
-# are given under the map. Because Euclidean alignment mixes channels, a
+# own symmetric color scale, in code units, shown by the bar under the map;
+# the peak channel is named above the bar. Because Euclidean alignment mixes channels, a
 # channel here is an aligned virtual channel placed at the electrode's
 # position, not the raw electrode. The maps describe what this frozen encoder
 # encodes, not a validated neural source.
@@ -907,14 +914,14 @@ channel_codes = einops.reduce(
 ).numpy()
 fig, axes = plt.subplots(1, len(LABELS), figsize=(10.5, 3.4))
 peaks = []
-for class_id, (ax, label) in enumerate(zip(axes, pretty)):
+for class_id, (ax, label, letter) in enumerate(zip(axes, pretty, "ABCD")):
     feature = selected[class_id, 0]
     in_class = y_test == class_id
     contrast = channel_codes[in_class, :, feature].mean(0) - channel_codes[
         ~in_class, :, feature
     ].mean(0)
     limit = max(np.abs(contrast).max(), 1e-6)
-    mne.viz.plot_topomap(
+    image, _ = mne.viz.plot_topomap(
         contrast,
         raw_info,
         axes=ax,
@@ -927,24 +934,17 @@ for class_id, (ax, label) in enumerate(zip(axes, pretty)):
     )
     peak = raw_info["chs"][contrast.argmax()]  # loc[0] > 0: right hemisphere
     peaks.append((peak["ch_name"], "right" if peak["loc"][0] > 0 else "left"))
-    ax.set_title(f"#{feature} · {label}")
-    ax.set_xlabel(f"peak {peaks[-1][0]} · scale ±{limit:.2g}", family="monospace")
-fig.suptitle(
-    f"The top left-hand feature peaks over the {peaks[1][1]} hemisphere "
-    f"({peaks[1][0]}), the top right-hand one over the {peaks[2][1]} ({peaks[2][0]})",
-    x=0.01,
-    ha="left",
-)
-fig.supxlabel(
-    "Test session; blue: more active on the class's trials; each map has its own "
-    "scale. An association, not a source map:\nchannels are aligned virtual "
-    "channels at the electrode positions, and the maps describe the encoder.",
-    x=0.01,
-    ha="left",
-    fontsize=8,
-    color=SUBTLE,
-)
+    ax.set_title(f"{letter}  {label} (#{feature})", color=INK)
+    ax.set_xlabel(f"Peak at {peaks[-1][0]}")
+    bar = fig.colorbar(image, ax=ax, orientation="horizontal", shrink=0.7, pad=0.02)
+    bar.set_ticks([-limit, 0, limit], labels=[f"{-limit:.2g}", "0", f"{limit:.2g}"])
+    bar.set_label("Code difference (a.u.)")
+    bar.outline.set_visible(False)
 plt.show()
+print(
+    f"The top left-hand feature peaks over the {peaks[1][1]} hemisphere "
+    f"({peaks[1][0]}), the top right-hand one over the {peaks[2][1]} ({peaks[2][0]})"
+)
 
 ######################################################################
 # When we ran this example, the feature selected for left hand fired more
@@ -957,17 +957,21 @@ plt.show()
 # uses it, which is what the second test measures. One feature per class
 # from one subject is suggestive at most.
 #
-# Test 2: only the hand and tongue features are specific to their class
-# ---------------------------------------------------------------------
+# Test 2: are the selected features specific to their class?
+# ----------------------------------------------------------
 #
 # To test whether the model uses the features selected for a class for that
 # class, we remove them and measure the drop in the model's probability for
 # that class on the test trials of that class. We do not replace the tokens
 # by the SAE reconstruction, which would add the reconstruction error to the
 # edit. Instead we zero those features in the test codes computed above and
-# subtract only their decoded contribution from the original tokens. With an
-# empty set this returns the native tokens exactly, so any change in the
-# output is caused by the removed features.
+# subtract only their decoded contribution from the original tokens. Because
+# ``sae.decode`` is linear in the unit-norm decoder rows, the removed
+# contribution is the product of the 32 removed codes with their 32 unit-norm
+# decoder rows, and only windows where at least one of those 32 features fired
+# need to pass through blocks 19–22 again. With an empty set this returns the
+# native tokens exactly, so any change in the output is caused by the removed
+# features.
 #
 # For each class we remove its 32 selected features. A drop is specific only
 # if it exceeds two controls, measured on the same trials:
@@ -984,16 +988,22 @@ plt.show()
 
 baseline_prob = baseline_logits.softmax(1).numpy()
 class_trials = [y_test == class_id for class_id in range(len(LABELS))]
+w_dec_unit = (sae.W_dec / sae.W_dec.norm(dim=-1, keepdim=True)).detach()
+test_codes_by_window = test_codes.view(len(x_test), n_tokens, -1)
 
 
 def probability_drops(features):
     """Remove ``features`` at block 18; return p and the drop of p(c) on class c."""
-    kept = test_codes.clone()
-    kept[:, features] = 0
-    with torch.no_grad():
-        removed = (reconstructions["trained"] - sae.decode(kept)) * std
-        tokens = test_tokens[block] - removed.reshape(test_tokens[block].shape)
-        prob = run_blocks(tokens, block + 1).softmax(1).numpy()
+    sub_codes = test_codes_by_window[:, :, features]
+    active_windows = (sub_codes != 0).any(dim=(1, 2))
+    prob = baseline_prob.copy()
+    if active_windows.any():
+        with torch.inference_mode():
+            removed = (sub_codes[active_windows] @ w_dec_unit[features]) * std
+            tokens = test_tokens[block][active_windows] - removed
+            prob[active_windows.numpy()] = (
+                run_blocks(tokens, block + 1).softmax(1).numpy()
+            )
     drop = baseline_prob - prob
     return prob, np.array([drop[t, c].mean() for c, t in enumerate(class_trials)])
 
@@ -1044,13 +1054,13 @@ for row in effects:
     )
 
 ######################################################################
-# The left panel shows every value behind the table, one row per class, on
+# Panel A shows every value behind the table, one row per class, on
 # the trials of that class: the drop caused by the class's own features
 # (blue), by each of the 20 random feature sets (grey dots) and by each of
-# the other classes' sets (open red markers). Its right column gives the
+# the other classes' sets (open vermilion markers). Its right column gives the
 # specificity contrast, the drop caused by the own set minus the largest drop
 # caused by any control: it is positive only when no control comes close, and
-# a control that exceeds the own set is named. The right panel shows every
+# a control that exceeds the own set is named. Panel B shows every
 # combination: row *j* removes the features selected for class *j*, column
 # *c* is the drop of p(*c*) on the trials of class *c*. A class-specific
 # effect would appear as an outlined diagonal that stands out.
@@ -1125,20 +1135,20 @@ ax.text(
     fontsize=7.5,
     color=SUBTLE,
 )
-ax.axvline(0, color="#d6d9de", lw=0.8)
+ax.axvline(0, color=SUBTLE, lw=0.9, ls="--")
 ax.set(
     yticks=positions,
     yticklabels=pretty,
     ylim=(len(LABELS) - 0.5, -1.6),
     xlim=(min(drop_matrix.min(), random_drops.min()) - 0.02, drop_matrix.max() + 0.07),
     xlabel="Drop in p(class) on the test trials of the class",
-    title=f"Removing {n_selected} SAE features at block {block}",
+    title=f"A  Removing {n_selected} SAE features at block {block}",
 )
 ax.grid(False)
 ax.grid(axis="x")
 
 limit = np.abs(drop_matrix).max()
-ax_matrix.imshow(drop_matrix, cmap=DIVERGE, vmin=-limit, vmax=limit)
+image = ax_matrix.imshow(drop_matrix, cmap=DIVERGE, vmin=-limit, vmax=limit)
 for (row, column), value in np.ndenumerate(drop_matrix):
     color = "white" if abs(value) > 0.6 * limit else INK
     ax_matrix.text(
@@ -1159,10 +1169,14 @@ ax_matrix.set(
     xticklabels=pretty,
     yticks=positions,
     yticklabels=pretty,
-    xlabel="drop of p(c) on class-c trials",
-    ylabel="features removed",
-    title="Every combination (own set outlined)",
+    xlabel="Drop of p(c) on class-c trials",
+    ylabel="Features removed",
+    title="B  Every combination (own set outlined)",
 )
+bar = fig.colorbar(image, ax=ax_matrix, shrink=0.7)
+bar.set_ticks([-limit, 0, limit], labels=[f"{-limit:.2f}", "0", f"{limit:.2f}"])
+bar.set_label("Drop in p(class)")
+bar.outline.set_visible(False)
 ax_matrix.tick_params(length=0)
 ax_matrix.grid(False)
 ax_matrix.spines[:].set_visible(False)
@@ -1170,45 +1184,38 @@ beats_random = sum(effect["own"] > effect["random max"] for effect in effects)
 beats_others = sum(
     drop_matrix[c, c] > np.delete(drop_matrix[:, c], c).max() for c in positions
 )
-fig.suptitle(
-    f"Removing a class's own features lowers p(class) more than all {n_random} random "
-    f"sets for {beats_random} of {len(LABELS)} classes,\nand more than every other "
-    f"class's set for {beats_others} of {len(LABELS)}",
-    x=0.01,
-    ha="left",
-)
 plt.show()
+print(
+    f"Removing a class's own features lowers p(class) more than all {n_random} random "
+    f"sets for {beats_random} of {len(LABELS)} classes, and more than every other "
+    f"class's set for {beats_others} of {len(LABELS)}"
+)
 
 ######################################################################
 # When we ran this example, removing the 32 features selected for left hand,
 # right hand or tongue lowered the probability of that class on its own test
-# trials by 0.14–0.20. That is more than each of the 20 random sets (at most
-# 0.024) and 2.4–4.4 times the drop on the other classes' trials, while
-# removing the other classes' sets changed it by less than 0.02 on average.
-# For feet the drop (0.06) also exceeded every random set, but removing the
-# features selected for tongue lowered p(feet) more (0.10), so the feet
-# features are not specific to feet. Feet and tongue are also the two classes
+# trials by 0.12–0.18. That exceeded each of the 20 random sets (at most
+# 0.020) and every other class's selected set. For feet the drop (0.050) was
+# smaller, though still above every random set and above the second-largest
+# effect from the tongue set (0.023); feet and tongue are also the two classes
 # most often confused by the native model (see the confusion matrices above),
 # which is consistent with, but does not show, a representation that the two
-# classes share. Overall, these results suggest that the model uses the
-# features selected for left hand, right hand and tongue specifically for
-# their class, whereas the feet features matter for feet less than the tongue
-# features do.
+# classes share. Overall, these results suggest that the model relies on the
+# selected feature sets specifically for their class, with the sharpest
+# separation on left hand, right hand and tongue and a narrower margin on feet.
 #
 # What the two tests show
 # -----------------------
 #
 # Our results show that a sparse dictionary fitted to a frozen pretrained EEG
-# transformer can expose features that its classifier actually uses, for
-# three of the four classes of this subject and seed. First, the dictionary
-# preserves what the model computes: substituting its reconstruction at
-# block 18 kept 86% of the test decisions, against 34% for the untrained
-# dictionary and for mean tokens (both at chance accuracy).
-# Second, the model uses the features selected for left hand, right hand and
-# tongue for those classes: removing them lowered the probability of their
-# class more than every random set and every other class's set. The features
-# selected for feet passed the random control but not the other classes'
-# sets.
+# transformer can expose features that its classifier actually uses on this
+# subject and seed. First, the dictionary preserves what the model computes:
+# substituting its reconstruction at block 18 kept 85% of the test decisions,
+# against 34% for the untrained dictionary and for mean tokens (both at chance
+# accuracy). Second, removing the 32 features selected for a class lowered the
+# probability of that class on its own test trials more than every random set
+# and every other class's selected set, most strongly for left hand, right hand
+# and tongue and with a smaller margin for feet.
 #
 # These results are bounded in four ways:
 #
@@ -1236,7 +1243,7 @@ plt.show()
 #   its own weights. Choose the block, the dictionary size, ``k`` and the
 #   number of features on validation data, never on the test session.
 #
-# A frozen encoder, a linear head and 3000 SAE updates on one subject keep
+# A frozen encoder, a linear head and 1200 SAE updates on one subject keep
 # this example to a few minutes on a CPU; fine-tuning, more subjects and
 # several seeds are needed before comparing layers or models. The present
 # procedure, however, carries over to other models. Read the substitution
@@ -1261,7 +1268,7 @@ plt.show()
 #        learning for EEG decoding.* Journal of Neural Engineering, 21(3),
 #        036038. DOI: 10.1088/1741-2552/ad4f18
 #
-# * `SAE Lens documentation <https://jbloomaus.github.io/SAELens/>`_ describes
+# * `SAE Lens documentation <https://decoderesearch.github.io/SAELens/>`_ describes
 #   the external dictionary and tensor-batch trainer APIs used here (tested
 #   with 6.51.3).
 # * Makhzani and Frey, `k-Sparse Autoencoders

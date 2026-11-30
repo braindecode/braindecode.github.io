@@ -1,10 +1,10 @@
-Braindecode package version: 2.0.0
+Braindecode package version: 2.1.0
 
-Documentation scope: https://braindecode.org/dev/
+Documentation scope: https://braindecode.org/stable/
 
-Source commit: [64888d7debfaedb9367593c6a585db779719a420](https://github.com/braindecode/braindecode/tree/64888d7debfaedb9367593c6a585db779719a420)
+Source commit: [9f43600a0105f047cd853fc1e59e5655e2fd55de](https://github.com/braindecode/braindecode/tree/9f43600a0105f047cd853fc1e59e5655e2fd55de)
 
-Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/generated/braindecode.models.ShallowFBCSPNet.html)
+Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/stable/generated/braindecode.models.ShallowFBCSPNet.html)
 
 ---
 
@@ -118,13 +118,17 @@ model = ShallowFBCSPNet.from_pretrained("username/my-shallowfbcspnet-model", n_o
 import torch
 
 x = torch.randn(1, model.n_chans, model.n_times)
-# Extract encoder features (consistent dict across all models)
+# Extract encoder features and a mean-pooled 2-D embedding
 out = model(x, return_features=True)
+embedding = out["embedding"]  # (batch, dim)
 features = out["features"]
 
 # Replace the classification head
 model.reset_head(n_outputs=10)
 ```
+
+Note that `torch.jit.script` returns features only on models whose
+`forward` declares `return_features`.
 
 **Saving and restoring full configuration:**
 
@@ -143,6 +147,17 @@ dropout rates, activation functions, number of filters) are automatically
 saved to the Hub and restored when loading.
 
 See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_building/plot_load_pretrained_models.html#load-pretrained-models) for a complete tutorial.
+
+<!-- !! processed by numpydoc !! -->
+
+### Methods
+
+#### forward(x)
+
+Run the layers in order on `x`, `(batch, n_chans, n_times)`.
+
+* **Parameters:**
+  **x** – The description is missing.
 
 <!-- !! processed by numpydoc !! -->
 
@@ -168,7 +183,7 @@ See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_b
 
 * [Benchmarking eager and lazy loading](../auto_examples/datasets_io/benchmark_lazy_eager_loading.html)
 
-* [Fingers flexion cropped decoding on BCIC IV 4 ECoG Dataset](../auto_examples/advanced_training/bcic_iv_4_ecog_cropped.html)
+* [Fingers flexion cropped decoding on BCIC IV 4 ECoG Dataset](../auto_examples/advanced_training/plot_bcic_iv_4_ecog_cropped.html)
 
 * [Data Augmentation on BCIC IV 2a Dataset](../auto_examples/advanced_training/plot_data_augmentation.html)
 
@@ -178,6 +193,8 @@ See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_b
 
 * [Sparse autoencoders on the activations of a motor-imagery decoder](../auto_examples/advanced_training/plot_sae_activation_analysis.html)
 
-* [Fingers flexion decoding on BCIC IV 4 ECoG Dataset](../auto_examples/applied_examples/bcic_iv_4_ecog_trial.html)
+* [Fingers flexion decoding on BCIC IV 4 ECoG Dataset](../auto_examples/applied_examples/plot_bcic_iv_4_ecog_trial.html)
+
+* [Seizure alarm on CHB-MIT, scored with SzCORE](../auto_examples/applied_examples/plot_seizure_alarm_chbmit.html)
 
 <!-- thumbnail-parent-div-close -->

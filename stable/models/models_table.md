@@ -1,10 +1,10 @@
-Braindecode package version: 2.0.0
+Braindecode package version: 2.1.0
 
-Documentation scope: https://braindecode.org/dev/
+Documentation scope: https://braindecode.org/stable/
 
-Source commit: [64888d7debfaedb9367593c6a585db779719a420](https://github.com/braindecode/braindecode/tree/64888d7debfaedb9367593c6a585db779719a420)
+Source commit: [9f43600a0105f047cd853fc1e59e5655e2fd55de](https://github.com/braindecode/braindecode/tree/9f43600a0105f047cd853fc1e59e5655e2fd55de)
 
-Canonical HTML: [Model selection (interactive table in HTML)](https://braindecode.org/dev/models/models_table.html)
+Canonical HTML: [Model selection (interactive table in HTML)](https://braindecode.org/stable/models/models_table.html)
 
 ---
 
@@ -12,8 +12,8 @@ Canonical HTML: [Model selection (interactive table in HTML)](https://braindecod
 
 # Models Summary
 
-This page offers a summary of all [`braindecode`](../api.html#module-braindecode) implemented models. For more
-information on each model, please consult the API.
+This page offers a summary of all implemented Braindecode models. For more information
+on each model, please consult the [Braindecode API Reference](../api.html).
 
 Columns definitions:
 
@@ -22,8 +22,8 @@ Columns definitions:
 >   Imagery, P300, Sleep Staging). ‘General’ indicates applicability across multiple
 >   applications or no specific application focus.
 > - **Modality**: The recording modality (bio-signal type) the model is designed and
->   validated for, e.g. EEG, MEG, or sEMG. Most Braindecode models target EEG; a few
->   support more than one modality (e.g. EEG, MEG).
+>   validated for, e.g. EEG, MEG, iEEG, ECoG, sEMG, or fNIRS. Most Braindecode models
+>   target EEG; a few support more than one modality (e.g. EEG, MEG).
 > - **Type**: The model’s output interface. `Prediction` indicates a supervised head
 >   that can be used for classification or regression, depending on the wrapper, loss,
 >   and target. `Embedding` indicates a model that exposes an embedding
@@ -31,8 +31,8 @@ Columns definitions:
 > - **Sampling Frequency**: The data sampling rate (in Hertz) the model is designed
 >   for. Note that this might be adaptable depending on the specific dataset and
 >   application.
-> - **Categorization**: models categorization based on the main building blocks used
->   in the architecture. See Models Categorization page for more details.
+> - **Categorization**: Architecture categorization based on the main building blocks
+>   used in the model. See [Models Categorization](models_categorization.html) for details.
 > - **Hyperparameters**: The mandatory hyperparameters required for instantiating the model class. These may include:
 >   : -  **n_chans**, number of channels/electrodes/sensors,
 >     -  **n_outputs**, number of output classes or regression targets,
@@ -54,7 +54,7 @@ those reported in the original publications due to variations in specific archit
 details, input dimensions used in the paper, or calculation methods.
 
 We are continually expanding this collection and welcome contributions! If you have
-implemented a model relevant to EEG, EcoG, or MEG analysis, consider adding it to
-Braindecode.
+implemented a model relevant to EEG, ECoG, MEG, fNIRS, or sEMG analysis, consider adding
+it to Braindecode.
 
  [Next: Models Parameter Visualization](models_visualization.html)

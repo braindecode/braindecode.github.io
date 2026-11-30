@@ -1,10 +1,10 @@
-Braindecode package version: 2.0.0
+Braindecode package version: 2.1.0
 
-Documentation scope: https://braindecode.org/dev/
+Documentation scope: https://braindecode.org/stable/
 
-Source commit: [64888d7debfaedb9367593c6a585db779719a420](https://github.com/braindecode/braindecode/tree/64888d7debfaedb9367593c6a585db779719a420)
+Source commit: [9f43600a0105f047cd853fc1e59e5655e2fd55de](https://github.com/braindecode/braindecode/tree/9f43600a0105f047cd853fc1e59e5655e2fd55de)
 
-Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/braindecode.models.EEGNet.html)
+Canonical HTML: [EEGNet model reference](https://braindecode.org/stable/generated/braindecode.models.EEGNet.html)
 
 ---
 
@@ -167,13 +167,17 @@ model = EEGNet.from_pretrained("username/my-eegnet-model", n_outputs=4)
 import torch
 
 x = torch.randn(1, model.n_chans, model.n_times)
-# Extract encoder features (consistent dict across all models)
+# Extract encoder features and a mean-pooled 2-D embedding
 out = model(x, return_features=True)
+embedding = out["embedding"]  # (batch, dim)
 features = out["features"]
 
 # Replace the classification head
 model.reset_head(n_outputs=10)
 ```
+
+Note that `torch.jit.script` returns features only on models whose
+`forward` declares `return_features`.
 
 **Saving and restoring full configuration:**
 
@@ -195,6 +199,17 @@ See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_b
 
 <!-- !! processed by numpydoc !! -->
 
+### Methods
+
+#### forward(x)
+
+Run the layers in order on `x`, `(batch, n_chans, n_times)`.
+
+* **Parameters:**
+  **x** – The description is missing.
+
+<!-- !! processed by numpydoc !! -->
+
 <a id="examples-using-braindecode-models-eegnet"></a>
 
 ## Examples using `braindecode.models.EEGNet`
@@ -206,5 +221,7 @@ See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_b
 * [Experiment configuration with Pydantic and Exca](../auto_examples/advanced_training/plot_exca_config.html)
 
 * [Cross-session motor imagery with deep learning EEGNet v4 model](../auto_examples/advanced_training/plot_moabb_benchmark.html)
+
+* [Auditing what a decoder relies on from its weights](../auto_examples/advanced_training/plot_weight_audit.html)
 
 <!-- thumbnail-parent-div-close -->
