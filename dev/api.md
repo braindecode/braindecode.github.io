@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [13c643c16c18ddc5c209c1acb1f3c5ad75376a98](https://github.com/braindecode/braindecode/tree/13c643c16c18ddc5c209c1acb1f3c5ad75376a98)
+Source commit: [a26cd98f462d29669e728e84c9fb54e0a7879114](https://github.com/braindecode/braindecode/tree/a26cd98f462d29669e728e84c9fb54e0a7879114)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -520,9 +520,9 @@ the log power and log variance of input data. Mostly used on FilterBank models.
 
 `braindecode.modules.stats`:
 
-| [`ChannelScaler`](generated/stats/braindecode.modules.ChannelScaler.html#braindecode.modules.ChannelScaler)([method, eps, feature_range])   | Scale each channel over time with [`scale_channels()`](generated/braindecode.functional.scale_channels.html#braindecode.functional.scale_channels).   |
-|---------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`StatLayer`](generated/stats/braindecode.modules.StatLayer.html#braindecode.modules.StatLayer)(stat_fn, dim[, keepdim, ...])               | Generic layer to compute a statistical function along a specified dimension.                                                                          |
+| [`ChannelScaler`](generated/stats/braindecode.modules.ChannelScaler.html#braindecode.modules.ChannelScaler)([method, dim, eps])   | Normalize each window with a function of `braindecode.functional`.           |
+|-----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`StatLayer`](generated/stats/braindecode.modules.StatLayer.html#braindecode.modules.StatLayer)(stat_fn, dim[, keepdim, ...])     | Generic layer to compute a statistical function along a specified dimension. |
 
 | [`LogPowerLayer`](generated/stats/braindecode.modules.LogPowerLayer.html#braindecode.modules.LogPowerLayer)   | Generic layer to compute a statistical function along a specified dimension.   |
 |---------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
@@ -585,17 +585,18 @@ The functional module contains various functions that can be used like functiona
 | [`rescale_parameter`](generated/braindecode.functional.rescale_parameter.html#braindecode.functional.rescale_parameter)(param, layer_id)                                         | Recaling the l-th transformer layer.                                                                                                                              |
 | [`init_weights_`](generated/braindecode.functional.init_weights_.html#braindecode.functional.init_weights_)(module[, weights, norms, ...])                                       | Initialize one module by layer type; apply to a model with `model.apply`.                                                                                         |
 | [`apply_rotary`](generated/braindecode.functional.apply_rotary.html#braindecode.functional.apply_rotary)(x, cos, sin[, interleaved])                                             | Rotate `x` by the angles whose cosine and sine are given.                                                                                                         |
+| [`robust_scale`](generated/braindecode.functional.robust_scale.html#braindecode.functional.robust_scale)(x[, dim, eps])                                                          | Center `x` on its median and divide by its interquartile range along `dim`.                                                                                       |
 | [`rotary_angles`](generated/braindecode.functional.rotary_angles.html#braindecode.functional.rotary_angles)(positions, inv_freq[, interleaved])                                  | Rotation angles of each position, laid out to match the feature layout.                                                                                           |
 | [`rotary_frequencies`](generated/braindecode.functional.rotary_frequencies.html#braindecode.functional.rotary_frequencies)(head_dim[, base, device, ...])                        | Inverse frequencies of a rotary embedding, `1 / base ** (2 i / head_dim)`.                                                                                        |
 | [`rotate_half`](generated/braindecode.functional.rotate_half.html#braindecode.functional.rotate_half)(x)                                                                         | Rotate the two feature halves from `(a, b)` to `(-b, a)`.                                                                                                         |
 | [`rotate_pairs`](generated/braindecode.functional.rotate_pairs.html#braindecode.functional.rotate_pairs)(x)                                                                      | Rotate adjacent feature pairs from `(a, b)` to `(-b, a)`.                                                                                                         |
 | [`safe_log`](generated/braindecode.functional.safe_log.html#braindecode.functional.safe_log)(x[, eps])                                                                           | Prevents $log(0)$ by using $log(max(x, eps))$.                                                                                                                    |
-| [`scale_channels`](generated/braindecode.functional.scale_channels.html#braindecode.functional.scale_channels)(x[, method, eps, feature_range])                                  | Scale each channel within its own window along the last axis.                                                                                                     |
 | [`scaled_dot_product_attention`](generated/braindecode.functional.scaled_dot_product_attention.html#braindecode.functional.scaled_dot_product_attention)(query, key, value)      | `F.scaled_dot_product_attention`, or the textbook op order (`exact`).                                                                                             |
 | [`sinusoidal_positional_encoding`](generated/braindecode.functional.sinusoidal_positional_encoding.html#braindecode.functional.sinusoidal_positional_encoding)(n_positions, dim) | Fixed sine/cosine positional-encoding table of shape `(n_positions, dim)`.                                                                                        |
 | [`spectral_input`](generated/braindecode.functional.spectral_input.html#braindecode.functional.spectral_input)(x[, dtype])                                                       | Prepare `x` for an FFT, STFT or eigendecomposition.                                                                                                               |
 | [`square`](generated/braindecode.functional.square.html#braindecode.functional.square)(x)                                                                                        |                                                                                                                                                                   |
 | [`unpack_channels`](generated/braindecode.functional.unpack_channels.html#braindecode.functional.unpack_channels)(x, ch_mask, n_chans)                                           | Split the output of [`pack_channels()`](generated/braindecode.functional.pack_channels.html#braindecode.functional.pack_channels) back into samples and channels. |
+| [`zscore`](generated/braindecode.functional.zscore.html#braindecode.functional.zscore)(x[, dim, eps, min_std, correction])                                                       | Standardize `x` along `dim` with its own mean and standard deviation.                                                                                             |
 
 <a id="datasets"></a>
 
@@ -687,6 +688,54 @@ dataset loading and Hugging Face Hub push/pull functionality.
 | [`exponential_moving_demean`](generated/braindecode.preprocessing.exponential_moving_demean.html#braindecode.preprocessing.exponential_moving_demean)(data[, ...])                             | Perform exponential moving demeaning.                    |
 | [`exponential_moving_standardize`](generated/braindecode.preprocessing.exponential_moving_standardize.html#braindecode.preprocessing.exponential_moving_standardize)(data[, ...])              | Perform exponential moving standardization.              |
 | [`filterbank`](generated/braindecode.preprocessing.filterbank.html#braindecode.preprocessing.filterbank)(raw, frequency_bands[, ...])                                                          | Applies multiple bandpass filters to the signals in raw. |
+
+<a id="channel-scaling-preprocessing"></a>
+
+<a id="scaling-eeg-epochs"></a>
+
+#### Scaling EEG epochs
+
+For NumPy epochs, reshape each channel and window into a row of time samples.
+Scikit-learn can then normalize each row to unit length or scale it by a percentile
+range.
+
+```python
+from sklearn.preprocessing import normalize, robust_scale
+
+rows = X.reshape(-1, X.shape[-1])  # X has shape (epochs, channels, time)
+unit = normalize(rows, norm="l2").reshape(X.shape)
+robust = robust_scale(rows, axis=1, quantile_range=(10, 90)).reshape(X.shape)
+```
+
+Use `norm="l1"` or `norm="max"` for L1 or max-absolute scaling. For mean-centering,
+use [`sklearn.preprocessing.scale()`](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.scale.html#sklearn.preprocessing.scale) with `axis=1` and `with_std=False`. To learn
+one transform per channel across training epochs, fit the estimator through MNE once per
+training split.
+
+```python
+from mne.decoding import UnsupervisedSpatialFilter
+from sklearn.preprocessing import QuantileTransformer
+
+scaler = UnsupervisedSpatialFilter(QuantileTransformer(), average=False)
+scaler.fit(X_train)
+X_train_scaled = scaler.transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+```
+
+[`sklearn.preprocessing.PowerTransformer`](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html#sklearn.preprocessing.PowerTransformer) works in the same pipeline for
+Yeo–Johnson or, on strictly positive data, Box–Cox scaling.
+
+These normalizations take statistics from many windows, so they belong in preprocessing
+rather than in a model:
+
+- [`mne.decoding.Scaler`](https://mne.tools/stable/generated/mne.decoding.Scaler.html#mne.decoding.Scaler) with `scalings="mean"` or `"median"` fits one
+  standard or robust scaler per channel on all training epochs and time points.
+- [`exponential_moving_standardize()`](generated/braindecode.preprocessing.exponential_moving_standardize.html#braindecode.preprocessing.exponential_moving_standardize) standardizes each
+  sample with running statistics of the past samples only.
+- Euclidean alignment (He and Wu, 2018, [https://arxiv.org/abs/1808.05464](https://arxiv.org/abs/1808.05464)) whitens each
+  session with its mean spatial covariance; the REVE sparse-autoencoder example applies
+  MOABB’s `EuclideanAlignment`. `pyriemann.transfer.TLCenter` recenters covariance
+  matrices in the same way.
 
 <a id="eegprep-pipeline"></a>
 
