@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [d6e6bc8a5b49489bb0c87fd0fcc062492ceb8476](https://github.com/braindecode/braindecode/tree/d6e6bc8a5b49489bb0c87fd0fcc062492ceb8476)
+Source commit: [13c643c16c18ddc5c209c1acb1f3c5ad75376a98](https://github.com/braindecode/braindecode/tree/13c643c16c18ddc5c209c1acb1f3c5ad75376a98)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -79,6 +79,8 @@ compatible with released checkpoints:
 - [`BIOT`](generated/braindecode.models.BIOT.html#braindecode.models.BIOT) - Foundation model with pre-trained weights
 - [`BrainBERT`](generated/braindecode.models.BrainBERT.html#braindecode.models.BrainBERT) - Intracranial (sEEG/iEEG) foundation model with pre-trained
   weights
+- [`BrainOF`](generated/braindecode.models.BrainOF.html#braindecode.models.BrainOF) - EEG, MEG and fMRI foundation model for any channel count and
+  window length, with pre-trained weights
 - [`BrainOmni`](generated/braindecode.models.BrainOmni.html#braindecode.models.BrainOmni) and [`BrainTokenizer`](generated/braindecode.models.BrainTokenizer.html#braindecode.models.BrainTokenizer) - Unified EEG/MEG foundation model
   and sensor-conditioned tokenizer with pre-trained weights
 - [`Brant`](generated/braindecode.models.Brant.html#braindecode.models.Brant) - Intracranial (sEEG/ECoG) foundation model with pre-trained
@@ -192,6 +194,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`BIOT`](generated/braindecode.models.BIOT.html#braindecode.models.BIOT)([embed_dim, num_heads, num_layers, ...])                                      | BIOT from Yang et al (2023) [[R606e26b38fe6-Yang2023]](generated/braindecode.models.BIOT.html#r606e26b38fe6-yang2023)                                                                                |
 | [`BrainBERT`](generated/braindecode.models.BrainBERT.html#braindecode.models.BrainBERT)([hidden_dim, ffn_dim, n_layers, ...])                          | BrainBERT from Wang et al. (2023) [[Rf54fa634480e-BrainBERT2023]](generated/braindecode.models.BrainBERT.html#rf54fa634480e-brainbert2023).                                                          |
 | [`BrainModule`](generated/braindecode.models.BrainModule.html#braindecode.models.BrainModule)([n_chans, n_outputs, n_times, ...])                      | BrainModule from [[Rf869b8ed6368-brainmagick]](generated/braindecode.models.BrainModule.html#rf869b8ed6368-brainmagick), also known as SimpleConv.                                                   |
+| [`BrainOF`](generated/braindecode.models.BrainOF.html#braindecode.models.BrainOF)([n_outputs, n_chans, chs_info, ...])                                 | BrainOF from Guo et al (2026) [[R4553092da75f-brainof]](generated/braindecode.models.BrainOF.html#r4553092da75f-brainof).                                                                            |
 | [`BrainOmni`](generated/braindecode.models.BrainOmni.html#braindecode.models.BrainOmni)([n_outputs, n_chans, chs_info, ...])                           | BrainOmni from Xiao et al. (2025) [[R9a8f28a4d509-brainomni]](generated/braindecode.models.BrainOmni.html#r9a8f28a4d509-brainomni).                                                                  |
 | [`BrainTokenizer`](generated/braindecode.models.BrainTokenizer.html#braindecode.models.BrainTokenizer)([n_outputs, n_chans, ...])                      | BrainTokenizer from Xiao et al. (2025) [[R9031df3dd5f0-brainomni]](generated/braindecode.models.BrainTokenizer.html#r9031df3dd5f0-brainomni).                                                        |
 | [`Brant`](generated/braindecode.models.Brant.html#braindecode.models.Brant)([n_outputs, n_chans, chs_info, ...])                                       | Brant from Zhang et al. (2023) [[Rcebd0fff412e-Brant2023]](generated/braindecode.models.Brant.html#rcebd0fff412e-brant2023).                                                                         |
@@ -517,8 +520,9 @@ the log power and log variance of input data. Mostly used on FilterBank models.
 
 `braindecode.modules.stats`:
 
-| [`StatLayer`](generated/stats/braindecode.modules.StatLayer.html#braindecode.modules.StatLayer)(stat_fn, dim[, keepdim, ...])   | Generic layer to compute a statistical function along a specified dimension.   |
-|---------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| [`ChannelScaler`](generated/stats/braindecode.modules.ChannelScaler.html#braindecode.modules.ChannelScaler)([method, eps, feature_range])   | Scale each channel over time with [`scale_channels()`](generated/braindecode.functional.scale_channels.html#braindecode.functional.scale_channels).   |
+|---------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`StatLayer`](generated/stats/braindecode.modules.StatLayer.html#braindecode.modules.StatLayer)(stat_fn, dim[, keepdim, ...])               | Generic layer to compute a statistical function along a specified dimension.                                                                          |
 
 | [`LogPowerLayer`](generated/stats/braindecode.modules.LogPowerLayer.html#braindecode.modules.LogPowerLayer)   | Generic layer to compute a statistical function along a specified dimension.   |
 |---------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
@@ -586,6 +590,7 @@ The functional module contains various functions that can be used like functiona
 | [`rotate_half`](generated/braindecode.functional.rotate_half.html#braindecode.functional.rotate_half)(x)                                                                         | Rotate the two feature halves from `(a, b)` to `(-b, a)`.                                                                                                         |
 | [`rotate_pairs`](generated/braindecode.functional.rotate_pairs.html#braindecode.functional.rotate_pairs)(x)                                                                      | Rotate adjacent feature pairs from `(a, b)` to `(-b, a)`.                                                                                                         |
 | [`safe_log`](generated/braindecode.functional.safe_log.html#braindecode.functional.safe_log)(x[, eps])                                                                           | Prevents $log(0)$ by using $log(max(x, eps))$.                                                                                                                    |
+| [`scale_channels`](generated/braindecode.functional.scale_channels.html#braindecode.functional.scale_channels)(x[, method, eps, feature_range])                                  | Scale each channel within its own window along the last axis.                                                                                                     |
 | [`scaled_dot_product_attention`](generated/braindecode.functional.scaled_dot_product_attention.html#braindecode.functional.scaled_dot_product_attention)(query, key, value)      | `F.scaled_dot_product_attention`, or the textbook op order (`exact`).                                                                                             |
 | [`sinusoidal_positional_encoding`](generated/braindecode.functional.sinusoidal_positional_encoding.html#braindecode.functional.sinusoidal_positional_encoding)(n_positions, dim) | Fixed sine/cosine positional-encoding table of shape `(n_positions, dim)`.                                                                                        |
 | [`spectral_input`](generated/braindecode.functional.spectral_input.html#braindecode.functional.spectral_input)(x[, dtype])                                                       | Prepare `x` for an FFT, STFT or eigendecomposition.                                                                                                               |
