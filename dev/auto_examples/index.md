@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [2bd663c61fd7ebde24da095f22e09deeadf9bbc1](https://github.com/braindecode/braindecode/tree/2bd663c61fd7ebde24da095f22e09deeadf9bbc1)
+Source commit: [5fe9005785aa96c4a49008873b987522eee6e43e](https://github.com/braindecode/braindecode/tree/5fe9005785aa96c4a49008873b987522eee6e43e)
 
 Canonical HTML: [Tutorials](https://braindecode.org/dev/auto_examples/index.html)
 
