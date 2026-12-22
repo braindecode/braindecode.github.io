@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [6d7293c9d4130b14925e8fc91ef16634b57c6848](https://github.com/braindecode/braindecode/tree/6d7293c9d4130b14925e8fc91ef16634b57c6848)
+Source commit: [12c0363068050891042236705a3ef1f25e4c0933](https://github.com/braindecode/braindecode/tree/12c0363068050891042236705a3ef1f25e4c0933)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -264,6 +264,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`PBT`](generated/braindecode.models.PBT.html#braindecode.models.PBT)([n_chans, n_outputs, n_times, chs_info, ...])                                    | Patched Brain Transformer (PBT) model from Klein et al (2025) [[Re7f840f86627-pbt]](generated/braindecode.models.PBT.html#re7f840f86627-pbt).                                                        |
 | [`PopulationTransformer`](generated/braindecode.models.PopulationTransformer.html#braindecode.models.PopulationTransformer)([n_outputs, n_chans, ...]) | PopulationTransformer (PopT) from Chau et al. (2024) [[R1b4476d13843-PopT2024]](generated/braindecode.models.PopulationTransformer.html#r1b4476d13843-popt2024).                                     |
 | [`Pratibha2`](generated/braindecode.models.Pratibha2.html#braindecode.models.Pratibha2)([n_outputs, n_chans, chs_info, ...])                           | PRATIBHA-2 (formerly MANAS-2) from Kulkarni et al. (2026) [[R7423b06bb76f-manas2]](generated/braindecode.models.Pratibha2.html#r7423b06bb76f-manas2).                                                |
+| [`ResBiLSTM`](generated/braindecode.models.ResBiLSTM.html#braindecode.models.ResBiLSTM)([n_outputs, n_chans, chs_info, ...])                           | ResBiLSTM from Zhao et al. (2024) [[R38f6a0a6305b-resbilstm]](generated/braindecode.models.ResBiLSTM.html#r38f6a0a6305b-resbilstm).                                                                  |
 | [`REVE`](generated/braindecode.models.REVE.html#braindecode.models.REVE)([n_outputs, n_chans, chs_info, ...])                                          | **R**epresentation for **E**EG with **V**ersatile **E**mbeddings (REVE) from El Ouahidi et al. (2025) [[Rfc92bf36d5c3-reve]](generated/braindecode.models.REVE.html#rfc92bf36d5c3-reve).             |
 | [`SAMBA`](generated/braindecode.models.SAMBA.html#braindecode.models.SAMBA)([n_outputs, n_chans, chs_info, ...])                                       | SAMBA from Hong et al. (2026) [[R1877a36ba1d3-samba]](generated/braindecode.models.SAMBA.html#r1877a36ba1d3-samba).                                                                                  |
 | [`SCCNet`](generated/braindecode.models.SCCNet.html#braindecode.models.SCCNet)([n_chans, n_outputs, n_times, ...])                                     | SCCNet from Wei, C S (2019) [[Rbd95e5cdbbde-sccnet]](generated/braindecode.models.SCCNet.html#rbd95e5cdbbde-sccnet).                                                                                 |
