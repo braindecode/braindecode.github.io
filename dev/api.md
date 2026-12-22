@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [86729d25c7d6736759594ddbd50238345bd3f074](https://github.com/braindecode/braindecode/tree/86729d25c7d6736759594ddbd50238345bd3f074)
+Source commit: [6d7293c9d4130b14925e8fc91ef16634b57c6848](https://github.com/braindecode/braindecode/tree/6d7293c9d4130b14925e8fc91ef16634b57c6848)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -102,6 +102,8 @@ compatible with released checkpoints:
   with released weights
 - [`GeoNIRS`](generated/braindecode.models.GeoNIRS.html#braindecode.models.GeoNIRS) - Geometry-conditioned fNIRS foundation model with pre-trained
   weights
+- [`UniversalBrainModel`](generated/braindecode.models.UniversalBrainModel.html#braindecode.models.UniversalBrainModel) - EEG, MEG, iEEG, fNIRS and fMRI encoder with patch
+  and register tokens.
 - [`Guetschel2026`](generated/braindecode.models.Guetschel2026.html#braindecode.models.Guetschel2026) - 58 MAE/JEPA encoders sharing one backbone, from the EEG
   masking-geometry study
 - [`JungMAE`](generated/braindecode.models.JungMAE.html#braindecode.models.JungMAE) - Masked autoencoder for fNIRS with pre-trained weights
@@ -168,7 +170,7 @@ model.push_to_hub(
 ```
 
 For more details, see the [`EEGModuleMixin`](generated/braindecode.models.EEGModuleMixin.html#braindecode.models.EEGModuleMixin) documentation
-and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/datasets_io/hub_integration.html#hub-integration) tutorial.
+and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/datasets_io/plot_hub_integration.html#hub-integration) tutorial.
 
 * **note:**
   Model configs are generated with Pydantic, a core dependency. With the optional
@@ -240,6 +242,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`GCNsNet`](generated/braindecode.models.GCNsNet.html#braindecode.models.GCNsNet)([n_outputs, n_chans, chs_info, ...])                                 | GCNs-Net from Hou et al. (2022) [[Rfeeb4d7446ec-hou2022gcns]](generated/braindecode.models.GCNsNet.html#rfeeb4d7446ec-hou2022gcns).                                                                  |
 | [`GeoNIRS`](generated/braindecode.models.GeoNIRS.html#braindecode.models.GeoNIRS)([n_outputs, n_chans, chs_info, ...])                                 | GeoNIRS from Li et al. (2026).                                                                                                                                                                       |
 | [`Guetschel2026`](generated/braindecode.models.Guetschel2026.html#braindecode.models.Guetschel2026)([n_outputs, n_chans, ...])                         | Encoder of the EEG masking-geometry study from Guetschel et al. (2026) [[R308a17ba52fb-guetschel2026]](generated/braindecode.models.Guetschel2026.html#r308a17ba52fb-guetschel2026).                 |
+| [`UniversalBrainModel`](generated/braindecode.models.UniversalBrainModel.html#braindecode.models.UniversalBrainModel)([n_outputs, n_chans, ...])       | Universal Brain Model from Banville et al (2026) [[Rc998737c31ab-banville2026]](generated/braindecode.models.UniversalBrainModel.html#rc998737c31ab-banville2026).                                   |
 | [`IFNet`](generated/braindecode.models.IFNet.html#braindecode.models.IFNet)([n_chans, n_outputs, n_times, ...])                                        | IFNetV2 from Wang J et al (2023) [[Rd9f3b242e751-ifnet]](generated/braindecode.models.IFNet.html#rd9f3b242e751-ifnet).                                                                               |
 | [`JungMAE`](generated/braindecode.models.JungMAE.html#braindecode.models.JungMAE)([n_outputs, n_chans, chs_info, ...])                                 | JungMAE from Jung et al. (2025), as implemented by the GeoNIRS authors.                                                                                                                              |
 | [`Labram`](generated/braindecode.models.Labram.html#braindecode.models.Labram)([n_times, n_outputs, chs_info, ...])                                    | Labram from Jiang, W B et al (2024) [[Rb5cdfc6ea4fe-Jiang2024]](generated/braindecode.models.Labram.html#rb5cdfc6ea4fe-jiang2024).                                                                   |

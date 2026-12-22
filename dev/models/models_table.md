@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [86729d25c7d6736759594ddbd50238345bd3f074](https://github.com/braindecode/braindecode/tree/86729d25c7d6736759594ddbd50238345bd3f074)
+Source commit: [6d7293c9d4130b14925e8fc91ef16634b57c6848](https://github.com/braindecode/braindecode/tree/6d7293c9d4130b14925e8fc91ef16634b57c6848)
 
 Canonical HTML: [Model selection (interactive table in HTML)](https://braindecode.org/dev/models/models_table.html)
 
@@ -22,8 +22,8 @@ Columns definitions:
 >   Imagery, P300, Sleep Staging). ‘General’ indicates applicability across multiple
 >   applications or no specific application focus.
 > - **Modality**: The recording modality (bio-signal type) the model is designed and
->   validated for, e.g. EEG, MEG, iEEG, ECoG, sEMG, or fNIRS. Most Braindecode models
->   target EEG; a few support more than one modality (e.g. EEG, MEG).
+>   validated for, e.g. EEG, MEG, iEEG, ECoG, sEMG, fMRI, or fNIRS. Most Braindecode
+>   models target EEG; a few support more than one modality (e.g. EEG, MEG).
 > - **Type**: The model’s output interface. `Prediction` indicates a supervised head
 >   that can be used for classification or regression, depending on the wrapper, loss,
 >   and target. `Embedding` indicates a model that exposes an embedding

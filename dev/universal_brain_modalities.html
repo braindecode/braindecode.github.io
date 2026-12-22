@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Extract Universal Brain features from five recording modalities" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://braindecode.org/stable/universal_brain_modalities.html" />
+<meta property="og:site_name" content="Braindecode" />
+<meta property="og:description" content="Universal Brain Model has a different input projection for each recording modality. All five projections of a given size feed the same pretrained transformer and produce four register vectors per w..." />
+<meta property="og:image" content="https://braindecode.org/dev/_static/braindecode.png" />
+<meta property="og:image:alt" content="Braindecode — Open-source PyTorch library for decoding raw EEG, MEG, iEEG, fNIRS, and sEMG" />
+<meta name="description" content="Universal Brain Model has a different input projection for each recording modality. All five projections of a given size feed the same pretrained transformer and produce four register vectors per w..." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@braindecode" />
+<meta name="robots" content="noindex, follow" />
+
+    <title>Extract Universal Brain features from five recording modalities &#8212; Braindecode 2.2.0dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/style.css?v=158e00b5" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=4e32edaa"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'universal_brain_modalities';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://braindecode.org/stable/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://braindecode.org/stable/universal_brain_modalities.html" />
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="auto_examples/index.html" />
+    <link rel="prev" title="Tutorials" href="tutorials.html" />
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Google Tag Manager (single analytics entry point — drives any GA4 / GTAG
+       configured inside the GTM container; do not add a second gtag here).
+       Honors the Do-Not-Track signal so privacy-conscious users opt out. -->
+  <script>(function(w,d,s,l,i){
+    if (w.doNotTrack=='1' || w.navigator.doNotTrack=='1' || w.navigator.doNotTrack=='yes') return;
+    w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NWDKLVNR');</script>
+  <!-- End Google Tag Manager -->
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+  <script src="_static/cite.js" defer></script>
+
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  
+<div class="pst-async-banner-revealer d-none">
+  <aside
+    id="bd-header-version-warning"
+    class="d-none d-print-none"
+    aria-label="Version warning"
+  ></aside>
+</div>
+
+<aside class="bd-header-announcement" aria-label="Cite Braindecode">
+  <div class="bd-header-announcement__content">
+    <strong class="bd-announcement-lead">Using Braindecode in academic, clinical, or benchmark work?</strong>
+    <a class="braindecode-announcement-cta" href="cite.html">Cite Braindecode</a>
+    <span class="braindecode-announcement-secondary">
+      Zenodo DOI:
+      <a href="https://doi.org/10.5281/zenodo.8214376" target="_blank" rel="noopener">10.5281/zenodo.8214376</a>
+    </span>
+    <span class="bd-announcement-exports" role="group" aria-label="One-click citation export">
+      <button type="button" class="bd-cite-quick-btn" data-bd-cite-copy="zenodo-bibtex" title="Copy Zenodo software BibTeX in one click">Copy BibTeX</button>
+      <button type="button" class="bd-cite-quick-btn" data-bd-cite-copy="zenodo-apa" title="Copy APA software citation in one click">Copy APA</button>
+      <a class="bd-cite-quick-btn" href="_static/braindecode.bib" download="braindecode.bib" title="Download BibTeX file (.bib)">.bib ↓</a>
+    </span>
+    <span class="bd-cite-live sr-only" role="status" aria-live="polite"></span>
+  </div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/braindecode_long.svg" class="logo__image only-light" alt="Braindecode"/>
+    <img src="_static/braindecode_long_dark.svg" class="logo__image only-dark pst-js-only" alt="Braindecode"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="install/install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="models/models.html">
+    Models
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cite.html">
+    Cite
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="help.html">
+    Help
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="install/install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="models/models.html">
+    Models
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cite.html">
+    Cite
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="help.html">
+    Help
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Extract Universal Brain features from five recording modalities</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="auto_examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="auto_examples/model_building/index.html">Basic model building and training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_basic_training_epochs.html">Simple training on MNE epochs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_bcic_iv_2a_eegprep_cleaning.html">Cleaning EEG Data with EEGPrep for Trialwise Decoding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_bcic_iv_2a_moabb_cropped.html">Cropped Decoding on BCIC IV 2a Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_bcic_iv_2a_moabb_trial.html">Basic Brain Decoding on EEG Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_channel_interpolation.html">Running a Pretrained Model on Any Channel Set with the Channel Layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_heterogeneous_montage_training.html">Training on recordings with different channels (heterogeneous montages)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_how_train_test_and_tune.html">How to train, test and tune your model?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_hyperparameter_tuning_with_scikit-learn.html">Hyperparameter tuning with scikit-learn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_load_pretrained_models.html">Loading and Adapting Pretrained Foundation Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_preprocessing_classes.html">Comprehensive Preprocessing with MNE-based Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_pretraining_overlap.html">Which data did a pretrained checkpoint see? Reading the model card</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_regression.html">Convolutional neural network regression model on fake data.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/model_building/plot_train_in_pure_pytorch_and_pytorch_lightning.html">Training a Braindecode model in PyTorch</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="auto_examples/datasets_io/index.html">Loading and organizing data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/benchmark_lazy_eager_loading.html">Benchmarking eager and lazy loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/bids_dataset_example.html">BIDS Dataset Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/hub_integration.html">Uploading and downloading datasets to Hugging Face Hub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_benchmark_preprocessing.html">Benchmarking preprocessing with parallelization and serialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_custom_dataset_example.html">Custom Dataset Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_load_save_datasets.html">Load and save dataset example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_mne_dataset_example.html">MNE Dataset Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_moabb_dataset_example.html">MOABB Dataset Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_split_dataset.html">Split Dataset Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/datasets_io/plot_tuh_discrete_multitarget.html">Multiple discrete targets with the TUH EEG Corpus</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="auto_examples/advanced_training/index.html">Advanced neural network training strategies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_bcic_iv_4_ecog_cropped.html">Fingers flexion cropped decoding on BCIC IV 4 ECoG Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_contrastive_pretraining.html">Contrastive pretraining of any model with InfoNCE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_data_augmentation.html">Data Augmentation on BCIC IV 2a Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_data_augmentation_search.html">Searching the best data augmentation on BCIC IV 2a Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_exca_config.html">Experiment configuration with Pydantic and Exca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_finetune_foundation_model.html">Fine-tuning a Foundation Model (Signal-JEPA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_interpretability.html">Interpretability of EEG Decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_moabb_benchmark.html">Cross-session motor imagery with deep learning EEGNet v4 model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_relative_positioning.html">Self-supervised learning on EEG with relative positioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_sae_activation_analysis.html">Sparse autoencoders on the activations of a motor-imagery decoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_sae_reve.html">Sparse feature interventions in a pretrained REVE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_temporal_generalization.html">Temporal generalization with Braindecode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_transfer_learning.html">Transfer learning across EEG pathology datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/advanced_training/plot_weight_audit.html">Auditing what a decoder relies on from its weights</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="auto_examples/applied_examples/index.html">Applied examples on real-world datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_bcic_iv_4_ecog_trial.html">Fingers flexion decoding on BCIC IV 4 ECoG Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_create_fixed_window_length.html">Fixed-Length Windows Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_dance_event_detection.html">From window labels to events: asynchronous EEG decoding with DANCE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_seizure_alarm_chbmit.html">Seizure alarm on CHB-MIT, scored with SzCORE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_sleep_staging_chambon2018.html">Sleep staging on the Sleep Physionet dataset using Chambon2018 network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_sleep_staging_eldele2021.html">Sleep staging on the Sleep Physionet dataset using Eldele2021</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_sleep_staging_usleep.html">Sleep staging on the Sleep Physionet dataset using U-Sleep network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_tuh_eeg_corpus.html">Process a big data EEG resource (TUH EEG Corpus)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/applied_examples/plot_universal_brain_eeg.html">Decode sounds and checkerboards with Universal Brain Tiny EEG</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="tutorials.html" class="nav-link">Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Extract Universal Brain features from five recording modalities</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+
+<div>
+  
+  <section id="extract-universal-brain-features-from-five-recording-modalities">
+<h1>Extract Universal Brain features from five recording modalities<a class="headerlink" href="#extract-universal-brain-features-from-five-recording-modalities" title="Link to this heading">#</a></h1>
+<p>Universal Brain Model has a different input projection for each recording modality. All
+five projections of a given size feed the same pretrained transformer and produce four
+register vectors per window. A patch vector retains its sensor or parcel and time index.
+The registers summarize the whole window, so a register-based classifier has the same
+input width even when recordings have different layouts. Select one modality per model
+instance and batch.</p>
+<section id="run-the-meg-encoder-on-the-mne-sample-recording">
+<h2>Run the MEG encoder on the MNE sample recording<a class="headerlink" href="#run-the-meg-encoder-on-the-mne-sample-recording" title="Link to this heading">#</a></h2>
+<p>Install Braindecode. For raw recordings, install <code class="docutils literal notranslate"><span class="pre">universal-brain==0.1.1</span></code> (Python 3.12
+or later) for the authors’ <a class="reference external" href="https://github.com/facebookresearch/universal-brain/tree/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed#installation">recording processor</a>.
+The processor applies the preprocessing in the checkpoint configuration and builds
+sensor metadata. If these tensors are already available, the MEG encoder runs directly
+in Braindecode.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">universal_brain</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_processor</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">braindecode.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniversalBrainModel</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">"https://s3.amazonaws.com/openneuro.org/ds000248/sub-01/meg/sub-01_task-audiovisual_run-01_meg.fif"</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="s2">"sub-01_task-audiovisual_run-01_meg.fif"</span>
+<span class="n">digest</span> <span class="o">=</span> <span class="s2">"sha256:d92a44c6e6e62503ec75e9e07e70e9b650cf444bc0f0e8ff37e2bed162548966"</span>
+<span class="n">recording</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">known_hash</span><span class="o">=</span><span class="n">digest</span><span class="p">,</span> <span class="n">fname</span><span class="o">=</span><span class="n">filename</span><span class="p">)</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">load_processor</span><span class="p">(</span>
+    <span class="s2">"tiny"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"meg"</span><span class="p">,</span> <span class="n">revision</span><span class="o">=</span><span class="s2">"ff11aae548ba58e318f041e2aed581ee69f85383"</span>
+<span class="p">)</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">recording</span><span class="p">,</span> <span class="n">starts</span><span class="o">=</span><span class="p">[</span><span class="mf">65.0</span><span class="p">],</span> <span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">UniversalBrainModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">"braindecode/universal-brain-base-meg"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="s2">"8a328ce9a0a52d1a12fb3be94fa2c0fd6fd196ca"</span><span class="p">,</span>
+    <span class="n">n_outputs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+    <span class="n">patches</span><span class="p">,</span> <span class="n">registers</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (1, 306, 200)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patches</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (1, 612, 192)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">registers</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (1, 4, 192)</span>
+</pre></div>
+</div>
+<p>The two consecutive tokens for each sensor cover the first and second half of the
+window. Use patch features to keep that temporal resolution or flatten the four
+registers to obtain 768 Tiny features per trial. The checkpoint supplies the encoder
+weights. Class scores from the new linear head acquire meaning after training on labeled
+windows.</p>
+</section>
+<section id="choose-the-processor-for-your-recording">
+<h2>Choose the processor for your recording<a class="headerlink" href="#choose-the-processor-for-your-recording" title="Link to this heading">#</a></h2>
+<p>Select the checkpoint whose modality matches the processor’s <code class="docutils literal notranslate"><span class="pre">device</span></code> name. Start
+times and durations are in seconds. The following rates and patch widths describe the
+tokenizer after preprocessing.</p>
+<p>The authors’ examples use Tiny. For the same recording, switching to XTiny, Small or
+Base changes feature width and compute cost. The sensor and time axes keep their
+interpretation. The table links the verified native checkpoint revisions.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Native checkpoints on the Braindecode Hub</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Size (layers × width)</p></th>
+<th class="head"><p>EEG</p></th>
+<th class="head"><p>MEG</p></th>
+<th class="head"><p>iEEG</p></th>
+<th class="head"><p>fNIRS</p></th>
+<th class="head"><p>fMRI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>xtiny (6 × 128)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-eeg/tree/2ae52cbf5de17df0305ebe69c2f0e052e1dfaa0b">2ae52cb</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-meg/tree/0045ca6d65cb75c09af05ebaa900d1b32e06dc13">0045ca6</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-ieeg/tree/b932851b788c33612829a1522db4ad008a0818e5">b932851</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fnirs/tree/b0ba45daa92a844c242af45cbcff051f73f94e09">b0ba45d</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fmri/tree/d4b2bdcda0e1d3555ca0e706d72f22b4d8ee5e99">d4b2bdc</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>tiny (12 × 192)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-eeg/tree/e23c1e066efd5303606abd9cbfd8bdf6a4922c45">e23c1e0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-meg/tree/8a328ce9a0a52d1a12fb3be94fa2c0fd6fd196ca">8a328ce</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-ieeg/tree/ce300ed189c1991b5739f67ca87de63a0eac59ad">ce300ed</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fnirs/tree/a275dac3da0fb6e96aefd51f36b6a846030db3c9">a275dac</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fmri/tree/72d275f79da31beb48e15f4aec5f10c32634f5ef">72d275f</a></p></td>
+</tr>
+<tr class="row-even"><td><p>small (12 × 384)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-eeg/tree/35eca2f040eb6a82a01270a83fdc7aecfd628351">35eca2f</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-meg/tree/4eb4c80ef0dde5ae09e4d4e16938fa3c3a20a9d5">4eb4c80</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-ieeg/tree/226df3db50618a39bc989aa2162a1a59493eda6c">226df3d</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fnirs/tree/e05d462c7d2ef88c1569b40d3888489bc0c964e9">e05d462</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fmri/tree/ec4726ea6db582fd5c04501c886d64d6490fce8e">ec4726e</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>base (12 × 768)</p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-eeg/tree/34db2f19398923fa3c092f2ba5a401969c8ee87f">34db2f1</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-meg/tree/05656e8831d6642c50bbefd504d6ee0bac27ae44">05656e8</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-ieeg/tree/d5e382f7acd83706566b4b97999a78ae39eba306">d5e382f</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fnirs/tree/1444a6e4133016d936f8014ded09282c5414af39">1444a6e</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/braindecode/universal-brain-base-fmri/tree/b3f54fb34b2084e98ed5009107ab5d7970ad80cf">b3f54fb</a></p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 14.0%" />
+<col style="width: 15.0%" />
+<col style="width: 59.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Modality</p></th>
+<th class="head"><p>Rate</p></th>
+<th class="head"><p>Patch width</p></th>
+<th class="head"><p>Spatial input</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EEG</p></td>
+<td><p>200 Hz</p></td>
+<td><p>100 samples</p></td>
+<td><p>One MNI305 xyz row per electrode.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MEG</p></td>
+<td><p>200 Hz</p></td>
+<td><p>100 samples</p></td>
+<td><p>Sensor xyz, direction and two coil-class indicators per channel.</p></td>
+</tr>
+<tr class="row-even"><td><p>iEEG</p></td>
+<td><p>500 Hz</p></td>
+<td><p>250 samples</p></td>
+<td><p>Contact xyz in the processor’s coordinate scale, two DKT region IDs and channel
+type. Region-only contacts use available atlas centroids.</p></td>
+</tr>
+<tr class="row-odd"><td><p>fNIRS</p></td>
+<td><p>5 Hz</p></td>
+<td><p>10 samples</p></td>
+<td><p>Consecutive HbO and HbR channels with common source–detector metadata form one
+spatial patch.</p></td>
+</tr>
+<tr class="row-even"><td><p>fMRI</p></td>
+<td><p>1 Hz</p></td>
+<td><p>2 samples</p></td>
+<td><p>HCP-ordered fsLR grayordinates, grouped into 407 cortical and subcortical
+parcels.</p></td>
+</tr>
+</tbody>
+</table>
+<p>With the official processor and the native Tiny checkpoint, one EEG window from the MNE
+sample recording (60 channels, one second) produced 120 patch vectors. One ECoG window
+from Merk et al. (six contacts, one second) produced 12. A 30-second InterGenSynchrony
+fNIRS window with 22 HbO/HbR pairs produced 330. Four seconds of NOD fMRI with 91,282
+grayordinates produced 814. All these vectors have 192 features; each window also has
+four registers. These counts let you check channel pairing and time patching before
+fitting a readout.</p>
+<p>For EEG, MEG and iEEG the processor accepts an MNE-readable file or Raw object. For
+fNIRS pass the recording file (for example SNIRF or NIRx HDR) so the processor can
+recover optode geometry. For fMRI pass a CIFTI dtseries in the expected space. See the
+authors’ volumetric tutorial below for converting NIfTI data. Matching the number of
+grayordinates alone does not establish their anatomical order.</p>
+<p>For iEEG and fNIRS, you can also provide xyz and separate integer <code class="docutils literal notranslate"><span class="pre">channel_regions</span></code>
+(two DKT IDs per contact or optical channel) and <code class="docutils literal notranslate"><span class="pre">channel_types</span></code> (one type ID per
+channel). Use -1 for an unknown code.</p>
+<p>When supplying tensors directly, use <code class="docutils literal notranslate"><span class="pre">x</span></code> shaped (windows, channels, samples). For
+sensor modalities, pass <code class="docutils literal notranslate"><span class="pre">channel_positions</span></code> shaped (windows, channels, metadata
+columns). An all-minus-0.1 row marks padding, and <code class="docutils literal notranslate"><span class="pre">ch_mask</span></code> excludes channels. An
+HbO/HbR pair with one channel excluded is left out. For fMRI, omit sensor positions.
+Optional <code class="docutils literal notranslate"><span class="pre">sample_times</span></code> has shape (windows, samples, 2) with seconds and a binary
+real-sample flag. The default uses consecutive seconds from zero. The native iEEG and
+fMRI checkpoints include their DKT or fsLR tables. Only raw recording preprocessing
+requires the authors’ processor. A model initialized from scratch takes these tables
+through <code class="docutils literal notranslate"><span class="pre">set_atlas</span></code>.</p>
+</section>
+<section id="fit-a-readout-on-labeled-windows">
+<h2>Fit a readout on labeled windows<a class="headerlink" href="#fit-a-readout-on-labeled-windows" title="Link to this heading">#</a></h2>
+<p>For a two-class experiment, prepare train and test windows separately with the same
+processor. Split by participant, run or time block before fitting, as appropriate for
+the intended generalization. Here <code class="docutils literal notranslate"><span class="pre">train_inputs</span></code> and <code class="docutils literal notranslate"><span class="pre">test_inputs</span></code> are processor
+dictionaries and <code class="docutils literal notranslate"><span class="pre">y_train</span></code> contains one integer class label per training window.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">braindecode</span><span class="w"> </span><span class="kn">import</span> <span class="n">EEGClassifier</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">encoder</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">EEGClassifier</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">train_split</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_epochs</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_inputs</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">predictions</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_inputs</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="decode-grip-force-on-a-held-out-ecog-run">
+<h3>Decode grip force on a held-out ECoG run<a class="headerlink" href="#decode-grip-force-on-a-held-out-ecog-run" title="Link to this heading">#</a></h3>
+<p>The authors’ iEEG experiment predicts left-hand grip force from cortical activity
+measured during four recording runs in one participant. Install <code class="docutils literal notranslate"><span class="pre">nemar</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mne-bids</span></code> for data access. Keep the force channel until you have computed one target
+per second. Pass only ECoG contacts to the encoder.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mne_bids</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nemar</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">RidgeCV</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">LeaveOneGroupOut</span><span class="p">,</span> <span class="n">cross_val_predict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">universal_brain</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_processor</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">braindecode.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniversalBrainModel</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="s2">"merk2022"</span>
+<span class="n">nemar</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"nm000405"</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"000"</span><span class="p">,</span> <span class="n">target_dir</span><span class="o">=</span><span class="n">root</span><span class="p">)</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">load_processor</span><span class="p">(</span>
+    <span class="s2">"tiny"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"ieeg"</span><span class="p">,</span> <span class="n">revision</span><span class="o">=</span><span class="s2">"ff11aae548ba58e318f041e2aed581ee69f85383"</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">UniversalBrainModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">"braindecode/universal-brain-base-ieeg"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="s2">"ce300ed189c1991b5739f67ca87de63a0eac59ad"</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+
+<span class="n">features</span><span class="p">,</span> <span class="n">force</span><span class="p">,</span> <span class="n">groups</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">mne_bids</span><span class="o">.</span><span class="n">BIDSPath</span><span class="p">(</span>
+        <span class="n">root</span><span class="o">=</span><span class="n">root</span><span class="p">,</span>
+        <span class="n">subject</span><span class="o">=</span><span class="s2">"000"</span><span class="p">,</span>
+        <span class="n">session</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span>
+        <span class="n">task</span><span class="o">=</span><span class="s2">"force"</span><span class="p">,</span>
+        <span class="n">run</span><span class="o">=</span><span class="n">run</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"1kHz"</span><span class="p">,</span>
+        <span class="n">datatype</span><span class="o">=</span><span class="s2">"ieeg"</span><span class="p">,</span>
+        <span class="n">suffix</span><span class="o">=</span><span class="s2">"ieeg"</span><span class="p">,</span>
+        <span class="n">extension</span><span class="o">=</span><span class="s2">".vhdr"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">mne_bids</span><span class="o">.</span><span class="n">read_raw_bids</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">rate</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">"sfreq"</span><span class="p">])</span>
+    <span class="n">grip</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">picks</span><span class="o">=</span><span class="s2">"MOV_LEFT_CLEAN"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">force</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">grip</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">rate</span><span class="p">)</span> <span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">rate</span><span class="p">)</span> <span class="o">+</span> <span class="n">rate</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">)</span>
+    <span class="n">groups</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">run</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">))</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="s2">"ecog"</span><span class="p">),</span> <span class="n">starts</span><span class="o">=</span><span class="n">starts</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">),</span> <span class="mi">8</span><span class="p">):</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">inputs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+            <span class="n">patches</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="o">**</span><span class="n">batch</span><span class="p">)</span>
+            <span class="n">features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">patches</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+
+<span class="n">groups</span><span class="p">,</span> <span class="n">force</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">groups</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">force</span><span class="p">)</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">RidgeCV</span><span class="p">(</span><span class="n">alphas</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">)))</span>
+<span class="n">predictions</span> <span class="o">=</span> <span class="n">cross_val_predict</span><span class="p">(</span>
+    <span class="n">probe</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">features</span><span class="p">),</span> <span class="n">force</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">LeaveOneGroupOut</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="n">held_out</span> <span class="o">=</span> <span class="n">groups</span> <span class="o">==</span> <span class="n">run</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">predictions</span><span class="p">[</span><span class="n">held_out</span><span class="p">],</span> <span class="n">force</span><span class="p">[</span><span class="n">held_out</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Across 757 windows, the four held-out correlations were 0.75, 0.81, 0.80 and 0.85. Using
+the same splits and regression procedure, the authors’ six-band power baseline averaged
+0.77 and the raw-sample baseline averaged 0.49, compared with 0.80 for Tiny patch
+features. This tests transfer across runs of this participant. The corresponding EEG
+example uses blocked classification instead of continuous-target regression.</p>
+<p>For a worked comparison of raw samples, patch features and registers on three EEG
+decoding tasks, see <a class="reference internal" href="auto_examples/applied_examples/plot_universal_brain_eeg.html"><span class="doc">Decode sounds and checkerboards with Universal Brain Tiny EEG</span></a>. The
+authors’ CPU notebooks use Tiny for the following tasks. Each link includes data access,
+preprocessing and the evaluation split.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/tutorials/eeg_meg_decoding.ipynb">EEG and MEG</a>
+decode left/right tones and checkerboards from one-second MNE sample trials.</p></li>
+<li><p><a class="reference external" href="https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/tutorials/ieeg_decoding.ipynb">iEEG</a>
+predicts continuous grip force from ECoG. Fit the ridge regression on three runs and
+predict the fourth.</p></li>
+<li><p><a class="reference external" href="https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/tutorials/fnirs_decoding.ipynb">fNIRS</a>
+predicts age group from 30-second InterGenSynchrony windows. Hold out whole dyads,
+then average predictions per participant.</p></li>
+<li><p><a class="reference external" href="https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/tutorials/fmri_decoding.ipynb">fMRI</a>
+decodes animal images from four-second NOD windows with held-out runs. The processor
+applies the hemodynamic delay.</p></li>
+<li><p><a class="reference external" href="https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/tutorials/fmri_volumetric.ipynb">Volumetric fMRI</a>
+projects volumes onto fsLR before predicting age group in held-out participants.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+</div>
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutorials.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Tutorials</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="auto_examples/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Examples</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-meg-encoder-on-the-mne-sample-recording">Run the MEG encoder on the MNE sample recording</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-processor-for-your-recording">Choose the processor for your recording</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-readout-on-labeled-windows">Fit a readout on labeled windows</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decode-grip-force-on-a-held-out-ecog-run">Decode grip force on a held-out ECoG run</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+    
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+    <script src="https://braindecode.org/versionwarning.js" defer></script>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="text-center text-muted small">&copy; Copyright 2018–2026, Braindecode Developers.</p></div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
