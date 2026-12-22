@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [d371317c358954c98fe05cbff286004f72c27251](https://github.com/braindecode/braindecode/tree/d371317c358954c98fe05cbff286004f72c27251)
+Source commit: [534a88ee46d670b5c232649bd991ee4c715f8544](https://github.com/braindecode/braindecode/tree/534a88ee46d670b5c232649bd991ee4c715f8544)
 
 Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/braindecode.models.EEGNet.html)
 
@@ -89,9 +89,9 @@ The architecture is deliberately small (temporal convolutional and spatial patte
   * **norm_rate** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Max-norm constraint value for the linear layer (used if `final_layer_conv=False`).
   * **chs_info** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Dict`](https://docs.python.org/3/library/typing.html#typing.Dict)]]) – Information about each individual EEG channel. This should be filled with
     `info["chs"]`. Refer to [`mne.Info`](https://mne.tools/stable/generated/mne.Info.html#mne.Info) for more details.
-  * **input_window_seconds** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Length of the input window in seconds.
-  * **sfreq** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Sampling frequency of the EEG recordings.
-  * **\*\*kwargs** – The description is missing.
+  * **input_window_seconds** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Length of the input window in seconds.
+  * **sfreq** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Sampling frequency of the EEG recordings.
+  * **\*\*kwargs** ([`Any`](https://docs.python.org/3/library/typing.html#typing.Any)) – The description is missing.
 * **Raises:**
   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If some input signal-related parameters are not specified: and can not be inferred.
 
@@ -206,7 +206,9 @@ See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_b
 Run the layers in order on `x`, `(batch, n_chans, n_times)`.
 
 * **Parameters:**
-  **x** – The description is missing.
+  **x** ([`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor)) – The description is missing.
+* **Return type:**
+  [`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor)
 
 <!-- !! processed by numpydoc !! -->
 

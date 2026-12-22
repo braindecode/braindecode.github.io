@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [d371317c358954c98fe05cbff286004f72c27251](https://github.com/braindecode/braindecode/tree/d371317c358954c98fe05cbff286004f72c27251)
+Source commit: [534a88ee46d670b5c232649bd991ee4c715f8544](https://github.com/braindecode/braindecode/tree/534a88ee46d670b5c232649bd991ee4c715f8544)
 
 Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/generated/braindecode.models.ShallowFBCSPNet.html)
 
@@ -23,31 +23,31 @@ Convolution
 Model described in [[Schirrmeister2017]](#r9432a19f6121-schirrmeister2017).
 
 * **Parameters:**
-  * **n_chans** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of EEG channels.
-  * **n_outputs** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of outputs of the model. This is the number of classes
+  * **n_chans** ([`int`](https://docs.python.org/3/builtins/functions.html#int) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Number of EEG channels.
+  * **n_outputs** ([`int`](https://docs.python.org/3/builtins/functions.html#int) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Number of outputs of the model. This is the number of classes
     in the case of classification.
-  * **n_times** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of time samples of the input window.
-  * **n_filters_time** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of temporal filters.
-  * **filter_time_length** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Length of the temporal filter.
-  * **n_filters_spat** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of spatial filters.
-  * **pool_time_length** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Length of temporal pooling filter.
-  * **pool_time_stride** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Length of stride between temporal pooling filters.
-  * **final_conv_length** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Length of the final convolution layer.
+  * **n_times** ([`int`](https://docs.python.org/3/builtins/functions.html#int) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Number of time samples of the input window.
+  * **n_filters_time** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Number of temporal filters.
+  * **filter_time_length** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Length of the temporal filter.
+  * **n_filters_spat** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Number of spatial filters.
+  * **pool_time_length** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Length of temporal pooling filter.
+  * **pool_time_stride** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Length of stride between temporal pooling filters.
+  * **final_conv_length** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[`'auto'`], [`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Length of the final convolution layer.
     If set to “auto”, length of the input signal must be specified.
   * **conv_nonlin** ([`type`](https://docs.python.org/3/builtins/functions.html#type)[[`Module`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module)] | [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)) – Non-linear module class to be used after convolution layers.
     For backward compatibility, callables are also accepted and wrapped
     with [`Expression`](wrapper/braindecode.modules.Expression.html#braindecode.modules.Expression).
-  * **pool_mode** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Method to use on pooling layers. “max” or “mean”.
+  * **pool_mode** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Method to use on pooling layers. “max” or “mean”.
   * **activation_pool_nonlin** ([`type`](https://docs.python.org/3/builtins/functions.html#type)[[`Module`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module)]) – Non-linear module class to be used after pooling layers.
-  * **split_first_layer** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Split first layer into temporal and spatial layers (True) or just use temporal (False).
+  * **split_first_layer** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Split first layer into temporal and spatial layers (True) or just use temporal (False).
     There would be no non-linearity between the split layers.
-  * **batch_norm** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to use batch normalisation.
-  * **batch_norm_alpha** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Momentum for BatchNorm2d.
-  * **drop_prob** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Dropout probability.
-  * **chs_info** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *of* [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)) – Information about each individual EEG channel. This should be filled with
+  * **batch_norm** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to use batch normalisation.
+  * **batch_norm_alpha** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Momentum for BatchNorm2d.
+  * **drop_prob** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Dropout probability.
+  * **chs_info** ([`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Information about each individual EEG channel. This should be filled with
     `info["chs"]`. Refer to [`mne.Info`](https://mne.tools/stable/generated/mne.Info.html#mne.Info) for more details.
-  * **input_window_seconds** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Length of the input window in seconds.
-  * **sfreq** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Sampling frequency of the EEG recordings.
+  * **input_window_seconds** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Length of the input window in seconds.
+  * **sfreq** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Sampling frequency of the EEG recordings.
 * **Raises:**
   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If some input signal-related parameters are not specified: and can not be inferred.
 
@@ -157,7 +157,9 @@ See [Loading and Adapting Pretrained Foundation Models](../auto_examples/model_b
 Run the layers in order on `x`, `(batch, n_chans, n_times)`.
 
 * **Parameters:**
-  **x** – The description is missing.
+  **x** ([`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor)) – The description is missing.
+* **Return type:**
+  [`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor)
 
 <!-- !! processed by numpydoc !! -->
 

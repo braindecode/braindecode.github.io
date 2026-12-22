@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [d371317c358954c98fe05cbff286004f72c27251](https://github.com/braindecode/braindecode/tree/d371317c358954c98fe05cbff286004f72c27251)
+Source commit: [534a88ee46d670b5c232649bd991ee4c715f8544](https://github.com/braindecode/braindecode/tree/534a88ee46d670b5c232649bd991ee4c715f8544)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -184,6 +184,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 
 | [`ATCNet`](generated/braindecode.models.ATCNet.html#braindecode.models.ATCNet)([n_chans, n_outputs, ...])                                              | ATCNet from Altaheri et al   (2022) [[R2ecdb73d6ab9-1]](generated/braindecode.models.ATCNet.html#r2ecdb73d6ab9-1).                                                                                   |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`ATMS`](generated/braindecode.models.ATMS.html#braindecode.models.ATMS)([n_outputs, n_chans, chs_info, ...])                                          | ATM-S EEG/MEG encoder from Li et al. (2024) [[R770574430ada-li2024atm]](generated/braindecode.models.ATMS.html#r770574430ada-li2024atm).                                                             |
 | [`AXON`](generated/braindecode.models.AXON.html#braindecode.models.AXON)([n_outputs, n_chans, chs_info, ...])                                          | AXON, an axis-factorized EEG foundation model from Jain et al. (2026) [[R250ffb096ff8-axon2026]](generated/braindecode.models.AXON.html#r250ffb096ff8-axon2026).                                     |
 | [`AttentionBaseNet`](generated/braindecode.models.AttentionBaseNet.html#braindecode.models.AttentionBaseNet)([n_times, n_chans, ...])                  | AttentionBaseNet from Wimpff M et al (2023) [[R523d6c831d64-Martin2023]](generated/braindecode.models.AttentionBaseNet.html#r523d6c831d64-martin2023).                                               |
 | [`AttnSleep`](generated/braindecode.models.AttnSleep.html#braindecode.models.AttnSleep)([sfreq, n_tce, d_model, d_ff, ...])                            | Sleep Staging Architecture from Eldele et al  (2021) [[Re40f69d9f16e-Eldele2021]](generated/braindecode.models.AttnSleep.html#re40f69d9f16e-eldele2021).                                             |
@@ -225,6 +226,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`EEGSimpleConv`](generated/braindecode.models.EEGSimpleConv.html#braindecode.models.EEGSimpleConv)([n_outputs, n_chans, sfreq, ...])                  | EEGSimpleConv from Ouahidi, YE et al (2023) [[R5661533ddc63-Yassine2023]](generated/braindecode.models.EEGSimpleConv.html#r5661533ddc63-yassine2023).                                                |
 | [`EEGSym`](generated/braindecode.models.EEGSym.html#braindecode.models.EEGSym)([n_chans, n_outputs, n_times, ...])                                     | EEGSym from Pérez-Velasco et al (2022) [[R871bea9be1d1-eegsym2022]](generated/braindecode.models.EEGSym.html#r871bea9be1d1-eegsym2022).                                                              |
 | [`EEGTCNet`](generated/braindecode.models.EEGTCNet.html#braindecode.models.EEGTCNet)([n_chans, n_outputs, n_times, ...])                               | EEGTCNet model from Ingolfsson et al (2020) [[Rc25b3d8a3a40-ingolfsson2020]](generated/braindecode.models.EEGTCNet.html#rc25b3d8a3a40-ingolfsson2020).                                               |
+| [`EEGX`](generated/braindecode.models.EEGX.html#braindecode.models.EEGX)([n_outputs, n_chans, chs_info, ...])                                          | EEG-X from Mohammadi Foumani et al. (2025/2026) [[R1f652807747f-eegx]](generated/braindecode.models.EEGX.html#r1f652807747f-eegx).                                                                   |
 | [`EMG2QwertyNet`](generated/braindecode.models.EMG2QwertyNet.html#braindecode.models.EMG2QwertyNet)([n_outputs, n_chans, sfreq, ...])                  | Decoder mapping surface electromyography (sEMG) to keystrokes (emg2qwerty) [[R6311dcb4571d-emg2qwerty2024]](generated/braindecode.models.EMG2QwertyNet.html#r6311dcb4571d-emg2qwerty2024).           |
 | [`EpiNT`](generated/braindecode.models.EpiNT.html#braindecode.models.EpiNT)([patch_size, embed_dim, n_layers, ...])                                    | EpiNT from Zhang et al. (2025) [[Rf7b0d36f5d53-EpiNT2025]](generated/braindecode.models.EpiNT.html#rf7b0d36f5d53-epint2025).                                                                         |
 | [`FBCNet`](generated/braindecode.models.FBCNet.html#braindecode.models.FBCNet)([n_chans, n_outputs, chs_info, ...])                                    | FBCNet from Mane, R et al (2021) [[R9769c9f8e3f7-fbcnet2021]](generated/braindecode.models.FBCNet.html#r9769c9f8e3f7-fbcnet2021).                                                                    |
@@ -316,6 +318,60 @@ Build DIVER-1 coordinate and electrode-type metadata from MNE channel info.
 >>> channel_metadata_from_chs_info(info["chs"])[:, 3:].tolist()
 [[1.0, 2.0], [1.0, 2.0]]
 ```
+
+<!-- !! processed by numpydoc !! -->
+
+<a id="reve-masking"></a>
+
+### REVE masking
+
+### braindecode.models.reve.reve_block_masks(pos, , n_patches, mask_ratio=0.55, radius=0.03, block_patches=3, dropout_ratio=0.1, dropout_radius=0.04, rng=None)
+
+Draw REVE’s spatio-temporal block masks of one window.
+
+#### Versionadded
+Added in version 2.2.
+
+A port of `create_block_masks` and `spatial_masking` of reve_eeg
+([https://github.com/elouayas/reve_eeg](https://github.com/elouayas/reve_eeg), `src/utils/data_loading.py`, MIT),
+the defaults from its `src/configs/preprocessing/default.yaml`.
+
+A draw hides the channels within `radius` of random visible channels until
+at least `int(mask_ratio * n_chans)` are hidden, then keeps that many. One
+draw hides `block_patches` consecutive patches, and each of the
+`n_patches % block_patches` trailing patches gets a draw of its own. A
+first draw, with `dropout_ratio` and `dropout_radius`, picks
+`int(dropout_ratio * n_chans)` channels hidden in every patch (channel dropout); every later draw keeps
+them and fills the quota with its other channels in random order. Each
+patch hides exactly `int(mask_ratio * n_chans)` channels: 110 of 209
+tokens for 19 channels and 11 patches, 770 of 1,419 for 129.
+
+Differences from reve_eeg 06a7059: the tokens are numbered channel-major, as
+[`REVE`](generated/braindecode.models.REVE.html#braindecode.models.REVE) lays them out (the reference numbered them
+patch-major); the quota is cut at random with the dropout channels kept in
+every patch (the reference kept the lowest channel indices of each draw and
+drew the trailing patches without the dropout channels); windows with
+`n_patches % block_patches == 0` or `n_patches < block_patches` are
+masked (the reference raises); the indices are sorted (the reference
+shuffles them).
+
+* **Parameters:**
+  * **pos** ([`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) | [`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor)) – Electrode positions `(n_chans, 3)` in meters.
+  * **n_patches** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Patches per channel, as [`REVE`](generated/braindecode.models.REVE.html#braindecode.models.REVE) cuts the window.
+  * **mask_ratio** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Fraction of the channels hidden in each patch (reference
+    `masking.ratio`).
+  * **radius** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Radius in meters of a hidden neighborhood (`radius_spat_mask`).
+  * **block_patches** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Consecutive patches one draw hides (`radius_temp_mask`).
+  * **dropout_ratio** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Fraction of the channels hidden in every patch, at most `mask_ratio`;
+    0 drops none.
+  * **dropout_radius** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Radius in meters of the dropout neighborhoods (`dropout_radius`).
+  * **rng** ([`Generator`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator) | [`RandomState`](https://numpy.org/doc/stable/reference/random/legacy.html#numpy.random.RandomState) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Source of the draws; `numpy.random.default_rng()` if `None`.
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor), [`Tensor`](https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor)]
+* **Returns:**
+  * **masked** (*torch.Tensor*) – Sorted `int64` indices of the hidden tokens; channel `c`, patch `t`
+    is token `c * n_patches + t`.
+  * **unmasked** (*torch.Tensor*) – Sorted `int64` indices of the visible tokens, the rest.
 
 <!-- !! processed by numpydoc !! -->
 
@@ -865,8 +921,9 @@ of data, used on Self’Supervised Learning and other tasks.
 
 `braindecode.samplers`:
 
-| [`RecordingSampler`](generated/braindecode.samplers.RecordingSampler.html#braindecode.samplers.RecordingSampler)(metadata[, random_state])                                                  | Base sampler simplifying sampling from recordings.                                                                                                                                                               |
+| [`GroupedBatchSampler`](generated/braindecode.samplers.GroupedBatchSampler.html#braindecode.samplers.GroupedBatchSampler)(groups, batch_sizes, \*)                                          | Yield shuffled batches of dataset indices sharing a metadata value.                                                                                                                                              |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`RecordingSampler`](generated/braindecode.samplers.RecordingSampler.html#braindecode.samplers.RecordingSampler)(metadata[, random_state])                                                  | Base sampler simplifying sampling from recordings.                                                                                                                                                               |
 | [`DistributedRecordingSampler`](generated/braindecode.samplers.DistributedRecordingSampler.html#braindecode.samplers.DistributedRecordingSampler)(metadata[, ...])                          | Base sampler simplifying sampling from recordings in distributed setting.                                                                                                                                        |
 | [`SequenceSampler`](generated/braindecode.samplers.SequenceSampler.html#braindecode.samplers.SequenceSampler)(metadata, n_windows, ...[, ...])                                              | Sample sequences of consecutive windows.                                                                                                                                                                         |
 | [`RelativePositioningSampler`](generated/braindecode.samplers.RelativePositioningSampler.html#braindecode.samplers.RelativePositioningSampler)(metadata, ...[, ...])                        | Sample examples for the relative positioning task from [[R0467437a2408-Banville2020]](generated/braindecode.samplers.RelativePositioningSampler.html#r0467437a2408-banville2020).                                |
