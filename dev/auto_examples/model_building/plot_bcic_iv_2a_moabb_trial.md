@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [60af6797205ea6f52ec964f1ecfd7190cef861ae](https://github.com/braindecode/braindecode/tree/60af6797205ea6f52ec964f1ecfd7190cef861ae)
+Source commit: [6ac1d26182b5ebaea0d5d090492dba99c8f8aa08](https://github.com/braindecode/braindecode/tree/6ac1d26182b5ebaea0d5d090492dba99c8f8aa08)
 
 Canonical HTML: [Motor imagery tutorial](https://braindecode.org/dev/auto_examples/model_building/plot_bcic_iv_2a_moabb_trial.html)
 
