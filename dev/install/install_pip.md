@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [12c0363068050891042236705a3ef1f25e4c0933](https://github.com/braindecode/braindecode/tree/12c0363068050891042236705a3ef1f25e4c0933)
+Source commit: [0c34b88e4c490d142bf96970fa08c672c810f0cc](https://github.com/braindecode/braindecode/tree/0c34b88e4c490d142bf96970fa08c672c810f0cc)
 
 Canonical HTML: [Installation from PyPI](https://braindecode.org/dev/install/install_pip.html)
 
