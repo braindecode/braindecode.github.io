@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [65401b65ae7db48608c23d5782bccae0e8f44115](https://github.com/braindecode/braindecode/tree/65401b65ae7db48608c23d5782bccae0e8f44115)
+Source commit: [2576c2ed44db09e175d2e3e29308bf78469818d2](https://github.com/braindecode/braindecode/tree/2576c2ed44db09e175d2e3e29308bf78469818d2)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -246,6 +246,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`IFNet`](generated/braindecode.models.IFNet.html#braindecode.models.IFNet)([n_chans, n_outputs, n_times, ...])                                        | IFNetV2 from Wang J et al (2023) [[Rd9f3b242e751-ifnet]](generated/braindecode.models.IFNet.html#rd9f3b242e751-ifnet).                                                                               |
 | [`JungMAE`](generated/braindecode.models.JungMAE.html#braindecode.models.JungMAE)([n_outputs, n_chans, chs_info, ...])                                 | JungMAE from Jung et al. (2025), as implemented by the GeoNIRS authors.                                                                                                                              |
 | [`Labram`](generated/braindecode.models.Labram.html#braindecode.models.Labram)([n_times, n_outputs, chs_info, ...])                                    | Labram from Jiang, W B et al (2024) [[Rb5cdfc6ea4fe-Jiang2024]](generated/braindecode.models.Labram.html#rb5cdfc6ea4fe-jiang2024).                                                                   |
+| [`LISA`](generated/braindecode.models.LISA.html#braindecode.models.LISA)([n_outputs, n_chans, chs_info, ...])                                          | LISA (Linear, Interpretable, Slim and Aware) from Semenkov et al. (2026).                                                                                                                            |
 | [`LUNA`](generated/braindecode.models.LUNA.html#braindecode.models.LUNA)([n_outputs, n_chans, n_times, sfreq, ...])                                    | LUNA from Döner et al [[Ra888573a1c66-LUNA]](generated/braindecode.models.LUNA.html#ra888573a1c66-luna).                                                                                             |
 | [`MAPA`](generated/braindecode.models.MAPA.html#braindecode.models.MAPA)([n_outputs, n_chans, chs_info, ...])                                          | MAPA from Tang, Spalding and Cogan (2026) [[Rdfa8ba30d9a1-Tang2026]](generated/braindecode.models.MAPA.html#rdfa8ba30d9a1-tang2026).                                                                 |
 | [`MEDFormer`](generated/braindecode.models.MEDFormer.html#braindecode.models.MEDFormer)([n_chans, n_outputs, n_times, ...])                            | Medformer from Wang et al (2024) [[Rf62d33a1206f-Medformer2024]](generated/braindecode.models.MEDFormer.html#rf62d33a1206f-medformer2024).                                                           |
