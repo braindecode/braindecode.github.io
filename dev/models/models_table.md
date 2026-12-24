@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [3c7f98103cdb6e7b1a10e9337a3b5e6f55cd084a](https://github.com/braindecode/braindecode/tree/3c7f98103cdb6e7b1a10e9337a3b5e6f55cd084a)
+Source commit: [65401b65ae7db48608c23d5782bccae0e8f44115](https://github.com/braindecode/braindecode/tree/65401b65ae7db48608c23d5782bccae0e8f44115)
 
 Canonical HTML: [Model selection (interactive table in HTML)](https://braindecode.org/dev/models/models_table.html)
 
