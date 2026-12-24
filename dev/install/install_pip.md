@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [f81c0990261de9074313af33c17cc5609395d8d0](https://github.com/braindecode/braindecode/tree/f81c0990261de9074313af33c17cc5609395d8d0)
+Source commit: [7889a48649cfd93360ea2cc2e9fda3e5f993be15](https://github.com/braindecode/braindecode/tree/7889a48649cfd93360ea2cc2e9fda3e5f993be15)
 
 Canonical HTML: [Installation from PyPI](https://braindecode.org/dev/install/install_pip.html)
 
@@ -19,7 +19,11 @@ Braindecode can be installed via pip from [PyPI](https://pypi.org/project/braind
 #### NOTE
 We recommend the most updated version of pip to install from PyPI.
 
-Below are the installation commands for the most common use cases.
+For GPU support, follow the [PyTorch installation guide](https://pytorch.org/get-started/locally/) before installing Braindecode. Install a
+compatible GPU driver and choose CUDA for NVIDIA GPUs or ROCm for supported AMD GPUs. On
+Apple Silicon, the macOS build of PyTorch includes MPS.
+
+Then install Braindecode with pip.
 
 ```console
 pip install braindecode
@@ -38,14 +42,20 @@ documentation building:
 pip install "braindecode[all]"
 ```
 
-To use the potential of the deep learning modules PyTorch with GPU, we recommend the
-following sequence before installing the braindecode:
+<a id="choosing-a-device"></a>
 
-1. Install the latest NVIDIA driver.
-2. Check [PyTorch’s](https://pytorch.org) official guide, for the recommended CUDA versions. For
-   the Pip package, the user must download the CUDA manually, install it on the system,
-   and ensure CUDA_PATH is appropriately set and working!
-3. Continue to follow the guide and install PyTorch.
+## Choosing a device
+
+Choose a PyTorch device from the table below. Move the model and its inputs to that
+device with `model.to(device)` and `x = x.to(device)`. Support for individual
+operations varies by backend.
+
+| Hardware                | Device   | Availability check                  |
+|-------------------------|----------|-------------------------------------|
+| CPU                     | `"cpu"`  | Always available                    |
+| Apple Silicon GPU (MPS) | `"mps"`  | `torch.backends.mps.is_available()` |
+| NVIDIA GPU (CUDA)       | `"cuda"` | `torch.cuda.is_available()`         |
+| AMD GPU (ROCm)          | `"cuda"` | `torch.cuda.is_available()`         |
 
 See the [Frequently Asked Questions (FAQ)](../help.html) section if you have a problem.
 
