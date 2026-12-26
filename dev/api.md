@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [42e836a7225bed1981048aae7069459e3fe08bee](https://github.com/braindecode/braindecode/tree/42e836a7225bed1981048aae7069459e3fe08bee)
+Source commit: [b5f96cd3bbbaa8a23a318c1cb47c74286a32fce5](https://github.com/braindecode/braindecode/tree/b5f96cd3bbbaa8a23a318c1cb47c74286a32fce5)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -25,6 +25,9 @@ Canonical HTML: [API and model input conventions](https://braindecode.org/dev/ap
 All architectures in Braindecode are implemented as PyTorch [`torch.nn.Module`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module)
 classes for classification, regression, sleep staging, seizure detection, and
 representation learning across EEG, iEEG, MEG, fNIRS, and sEMG.
+
+You can [export any model in the catalog to ONNX](#onnx-export) and run it with
+ONNX Runtime on devices without PyTorch.
 
 Every model uses standardized signal-geometry parameters:
 
@@ -296,6 +299,32 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`USleep`](generated/braindecode.models.USleep.html#braindecode.models.USleep)([n_chans, sfreq, depth, ...])                                           | Sleep staging architecture from Perslev et al (2021) [[R58a5e8182f0a-1]](generated/braindecode.models.USleep.html#r58a5e8182f0a-1).                                                                  |
 | [`VEMG2Pose`](generated/braindecode.models.VEMG2Pose.html#braindecode.models.VEMG2Pose)([n_outputs, n_chans, chs_info, ...])                           | VEMG2Pose from Salter et al (2024) [[R7d445cdb04f7-salter2024]](generated/braindecode.models.VEMG2Pose.html#r7d445cdb04f7-salter2024).                                                               |
 | [`ZUNA`](generated/braindecode.models.ZUNA.html#braindecode.models.ZUNA)([n_outputs, n_chans, chs_info, ...])                                          | ZUNA from Warner et al. (2026) [[Rc751ab0dc940-Warner2026ZUNA]](generated/braindecode.models.ZUNA.html#rc751ab0dc940-warner2026zuna).                                                                |
+
+<a id="onnx-export"></a>
+
+<a id="export-a-model-to-onnx"></a>
+
+### Export a model to ONNX
+
+Use PyTorch 2.11 or later for the full catalog. Install the exporter with `pip install
+onnx onnxscript` and add `onnxruntime` to run the saved graph. Load your trained
+checkpoint before calling [`export_onnx()`](generated/braindecode.models.export_onnx.html#braindecode.models.export_onnx) to include its weights.
+
+```python
+from braindecode.models import EEGNet, export_onnx
+
+model = EEGNet(n_chans=3, n_times=1000, n_outputs=2)
+export_onnx(model, "eegnet.onnx")
+```
+
+Shapes are fixed by default. After `adapt_input`, pass a representative
+`example_input`. Initialize codebooks and fit GCNsNet’s graph and classifier before
+export. For flat or collinear signals, construct `MetaNeuromotorHand` with
+`portable_matrix_log=True` before loading weights. This can change predictions.
+Compare the graph with PyTorch on your own signals.
+
+| [`export_onnx`](generated/braindecode.models.export_onnx.html#braindecode.models.export_onnx)(model, path[, example_input])   | Save an evaluation graph with PyTorch's Dynamo exporter (opset 18).   |
+|-------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 
 <a id="diver-1-recording-metadata"></a>
 
@@ -1080,9 +1109,10 @@ protocols that probe whether those maps reflect what the model actually learned,
 attribution-quality metrics, topographic projection, and confusion-matrix plotting.
 
 The end-to-end workflow tracks the EEG-XAI benchmark of Sujatha Ravindran &
-Contreras-Vidal (Sci Rep 2023, DOI [10.1038/s41598-023-43871-8](https://doi.org/10.1038/s41598-023-43871-8)): compute attributions, randomize labels
-and weights, score the resulting maps against the trained-model reference, and decide
-which methods are trustworthy on your data. See the [interpretability tutorial](auto_examples/advanced_training/plot_interpretability.html#interpretability-tutorial) for a worked example on BCI IV 2a.
+Contreras-Vidal (Sci Rep 2023, DOI [10.1038/s41598-023-43871-8](https://pmc.ncbi.nlm.nih.gov/articles/PMC10584975/)): compute attributions, randomize
+labels and weights, score the resulting maps against the trained-model reference, and
+decide which methods are trustworthy on your data. See the [interpretability
+tutorial](auto_examples/advanced_training/plot_interpretability.html#interpretability-tutorial) for a worked example on BCI IV 2a.
 
 `braindecode.visualization`:
 

@@ -515,6 +515,8 @@
 <p>All architectures in Braindecode are implemented as PyTorch <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a>
 classes for classification, regression, sleep staging, seizure detection, and
 representation learning across EEG, iEEG, MEG, fNIRS, and sEMG.</p>
+<p>You can <a class="reference internal" href="#onnx-export"><span class="std std-ref">export any model in the catalog to ONNX</span></a> and run it with
+ONNX Runtime on devices without PyTorch.</p>
 <p>Every model uses standardized signal-geometry parameters:</p>
 <ul class="simple">
 <li><p><span class="fa fa-shapes"></span> <code class="docutils literal notranslate"><span class="pre">n_outputs</span></code>: Number of labels or outputs of the model.</p></li>
@@ -1005,6 +1007,30 @@ in <code class="docutils literal notranslate"><span class="pre">chs_info</span><
 </tr>
 </tbody>
 </table>
+<section id="export-a-model-to-onnx">
+<span id="onnx-export"></span><h3>Export a model to ONNX<a class="headerlink" href="#export-a-model-to-onnx" title="Link to this heading">#</a></h3>
+<p>Use PyTorch 2.11 or later for the full catalog. Install the exporter with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span>
+<span class="pre">onnx</span> <span class="pre">onnxscript</span></code> and add <code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code> to run the saved graph. Load your trained
+checkpoint before calling <a class="reference internal" href="generated/braindecode.models.export_onnx.html#braindecode.models.export_onnx" title="braindecode.models.export_onnx"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_onnx()</span></code></a> to include its weights.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">braindecode.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">EEGNet</span><span class="p">,</span> <span class="n">export_onnx</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">EEGNet</span><span class="p">(</span><span class="n">n_chans</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_times</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_outputs</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">export_onnx</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"eegnet.onnx"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Shapes are fixed by default. After <code class="docutils literal notranslate"><span class="pre">adapt_input</span></code>, pass a representative
+<code class="docutils literal notranslate"><span class="pre">example_input</span></code>. Initialize codebooks and fit GCNsNet’s graph and classifier before
+export. For flat or collinear signals, construct <code class="docutils literal notranslate"><span class="pre">MetaNeuromotorHand</span></code> with
+<code class="docutils literal notranslate"><span class="pre">portable_matrix_log=True</span></code> before loading weights. This can change predictions.
+Compare the graph with PyTorch on your own signals.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/braindecode.models.export_onnx.html#braindecode.models.export_onnx" title="braindecode.models.export_onnx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_onnx</span></code></a>(model, path[, example_input])</p></td>
+<td><p>Save an evaluation graph with PyTorch's Dynamo exporter (opset 18).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="diver-1-recording-metadata">
 <h3>DIVER-1 recording metadata<a class="headerlink" href="#diver-1-recording-metadata" title="Link to this heading">#</a></h3>
 <dl class="py function">
@@ -2301,9 +2327,10 @@ functions on a trained model.</p>
 protocols that probe whether those maps reflect what the model actually learned,
 attribution-quality metrics, topographic projection, and confusion-matrix plotting.</p>
 <p>The end-to-end workflow tracks the EEG-XAI benchmark of Sujatha Ravindran &amp;
-Contreras-Vidal (Sci Rep 2023, DOI <a class="reference external" href="https://doi.org/10.1038/s41598-023-43871-8">10.1038/s41598-023-43871-8</a>): compute attributions, randomize labels
-and weights, score the resulting maps against the trained-model reference, and decide
-which methods are trustworthy on your data. See the <a class="reference internal" href="auto_examples/advanced_training/plot_interpretability.html#interpretability-tutorial"><span class="std std-ref">interpretability tutorial</span></a> for a worked example on BCI IV 2a.</p>
+Contreras-Vidal (Sci Rep 2023, DOI <a class="reference external" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10584975/">10.1038/s41598-023-43871-8</a>): compute attributions, randomize
+labels and weights, score the resulting maps against the trained-model reference, and
+decide which methods are trustworthy on your data. See the <a class="reference internal" href="auto_examples/advanced_training/plot_interpretability.html#interpretability-tutorial"><span class="std std-ref">interpretability
+tutorial</span></a> for a worked example on BCI IV 2a.</p>
 <p><code class="xref py py-mod docutils literal notranslate"><span class="pre">braindecode.visualization</span></code>:</p>
 <section id="time-domain-attribution">
 <h3>Time-domain attribution<a class="headerlink" href="#time-domain-attribution" title="Link to this heading">#</a></h3>
@@ -2494,6 +2521,7 @@ can compose with their own plotting stack rather than going through
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#models">Models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#export-a-model-to-onnx">Export a model to ONNX</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diver-1-recording-metadata">DIVER-1 recording metadata</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#braindecode.models.diver1.channel_metadata_from_chs_info"><code class="docutils literal notranslate"><span class="pre">channel_metadata_from_chs_info()</span></code></a></li>
 </ul>
