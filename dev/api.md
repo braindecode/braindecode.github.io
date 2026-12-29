@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [00b477b44413a7abec67798725cef5c0a885d4d7](https://github.com/braindecode/braindecode/tree/00b477b44413a7abec67798725cef5c0a885d4d7)
+Source commit: [93ea716f60f64cdf34f4d37fd55dc677492dc2fb](https://github.com/braindecode/braindecode/tree/93ea716f60f64cdf34f4d37fd55dc677492dc2fb)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -409,6 +409,15 @@ shuffles them).
 
 <!-- !! processed by numpydoc !! -->
 
+<a id="model-utilities"></a>
+
+### Model utilities
+
+| [`build_model_config`](generated/braindecode.models.build_model_config.html#braindecode.models.build_model_config)(model)                                                                   | Build a JSON-serializable config dict from a model instance.     |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [`extract_channel_locations_from_chs_info`](generated/braindecode.models.extract_channel_locations_from_chs_info.html#braindecode.models.extract_channel_locations_from_chs_info)(chs_info) | Extract 3D channel locations from MNE-style channel information. |
+| [`positions_from_chs_info`](generated/braindecode.models.positions_from_chs_info.html#braindecode.models.positions_from_chs_info)(chs_info)                                                 | `(n_chans, 2)` electrode xy normalized to `[0, 1]` per axis.     |
+
 <a id="modules"></a>
 
 ## Modules
@@ -428,10 +437,12 @@ stability.
 
 `braindecode.modules.activation`:
 
-| [`GatedLinearUnit`](generated/activation/braindecode.modules.GatedLinearUnit.html#braindecode.modules.GatedLinearUnit)([activation])   | Generalized gated linear unit (GLU family).   |
-|----------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| [`LogActivation`](generated/activation/braindecode.modules.LogActivation.html#braindecode.modules.LogActivation)([epsilon])            | Logarithm activation function.                |
-| [`SafeLog`](generated/activation/braindecode.modules.SafeLog.html#braindecode.modules.SafeLog)([epsilon])                              | Safe logarithm activation function module.    |
+| [`GatedLinearUnit`](generated/activation/braindecode.modules.GatedLinearUnit.html#braindecode.modules.GatedLinearUnit)([activation])      | Generalized gated linear unit (GLU family).   |
+|-------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| [`LogActivation`](generated/activation/braindecode.modules.LogActivation.html#braindecode.modules.LogActivation)([epsilon])               | Logarithm activation function.                |
+| [`SafeLog`](generated/activation/braindecode.modules.SafeLog.html#braindecode.modules.SafeLog)([epsilon])                                 | Safe logarithm activation function module.    |
+| [`SmoothMaximumUnit`](generated/activation/braindecode.modules.SmoothMaximumUnit.html#braindecode.modules.SmoothMaximumUnit)([alpha, mu]) | Learnable smooth maximum activation.          |
+| [`Square`](generated/activation/braindecode.modules.Square.html#braindecode.modules.Square)(\*args, \*\*kwargs)                           | Element-wise square activation.               |
 
 <a id="attention"></a>
 
@@ -442,19 +453,20 @@ squeeze and excitation layers.
 
 `braindecode.modules.attention`:
 
-| [`CAT`](generated/attention/braindecode.modules.CAT.html#braindecode.modules.CAT)(in_channels, reduction_rate, kernel_size)                                       | Attention Mechanism from [[R4b3f3c7c2fe2-Wu2023]](generated/attention/braindecode.modules.CAT.html#r4b3f3c7c2fe2-wu2023).                                     |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`CBAM`](generated/attention/braindecode.modules.CBAM.html#braindecode.modules.CBAM)(in_channels, reduction_rate, kernel_size)                                    | Convolutional Block Attention Module from [[R8389a3af090c-Woo2018]](generated/attention/braindecode.modules.CBAM.html#r8389a3af090c-woo2018).                 |
-| [`ECA`](generated/attention/braindecode.modules.ECA.html#braindecode.modules.ECA)(in_channels, kernel_size)                                                       | Efficient Channel Attention [[R18399df6eede-Wang2021]](generated/attention/braindecode.modules.ECA.html#r18399df6eede-wang2021).                              |
-| [`FCA`](generated/attention/braindecode.modules.FCA.html#braindecode.modules.FCA)(in_channels[, seq_len, reduction_rate, ...])                                    | Frequency Channel Attention Networks from [[R7a6c40ff4f0b-Qin2021]](generated/attention/braindecode.modules.FCA.html#r7a6c40ff4f0b-qin2021).                  |
-| [`GCT`](generated/attention/braindecode.modules.GCT.html#braindecode.modules.GCT)(in_channels)                                                                    | Gated Channel Transformation from [[R977e9a24fcb7-Yang2020]](generated/attention/braindecode.modules.GCT.html#r977e9a24fcb7-yang2020).                        |
-| [`SRM`](generated/attention/braindecode.modules.SRM.html#braindecode.modules.SRM)(in_channels[, use_mlp, reduction_rate, bias])                                   | Attention module from [[R94e1b7c716d1-Lee2019]](generated/attention/braindecode.modules.SRM.html#r94e1b7c716d1-lee2019).                                      |
-| [`CATLite`](generated/attention/braindecode.modules.CATLite.html#braindecode.modules.CATLite)(in_channels, reduction_rate[, bias])                                | Modification of CAT without the convolutional layer from [[R1d30135f2545-Wu2023]](generated/attention/braindecode.modules.CATLite.html#r1d30135f2545-wu2023). |
-| [`EncNet`](generated/attention/braindecode.modules.EncNet.html#braindecode.modules.EncNet)(in_channels, n_codewords)                                              | Context Encoding for Semantic Segmentation from [[R13609999c674-Zhang2018]](generated/attention/braindecode.modules.EncNet.html#r13609999c674-zhang2018).     |
-| [`GatherExcite`](generated/attention/braindecode.modules.GatherExcite.html#braindecode.modules.GatherExcite)(in_channels[, seq_len, ...])                         | Gather-Excite Networks from [[Re3d24ebdda8b-Hu2018b]](generated/attention/braindecode.modules.GatherExcite.html#re3d24ebdda8b-hu2018b).                       |
-| [`GSoP`](generated/attention/braindecode.modules.GSoP.html#braindecode.modules.GSoP)(in_channels, reduction_rate[, bias])                                         | Global Second-order Pooling Convolutional Networks from [[Reb98cd67024f-Gao2018]](generated/attention/braindecode.modules.GSoP.html#reb98cd67024f-gao2018).   |
-| [`MultiHeadAttention`](generated/attention/braindecode.modules.MultiHeadAttention.html#braindecode.modules.MultiHeadAttention)(emb_size, num_heads[, ...])        | Multi-head self-attention block.                                                                                                                              |
-| [`SqueezeAndExcitation`](generated/attention/braindecode.modules.SqueezeAndExcitation.html#braindecode.modules.SqueezeAndExcitation)(in_channels, reduction_rate) | Squeeze-and-Excitation Networks from [[R0b6baaf6da0f-Hu2018]](generated/attention/braindecode.modules.SqueezeAndExcitation.html#r0b6baaf6da0f-hu2018).        |
+| [`CAT`](generated/attention/braindecode.modules.CAT.html#braindecode.modules.CAT)(in_channels, reduction_rate, kernel_size)                                                                 | Attention Mechanism from [[R4b3f3c7c2fe2-Wu2023]](generated/attention/braindecode.modules.CAT.html#r4b3f3c7c2fe2-wu2023).                                                                                                                                  |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`CBAM`](generated/attention/braindecode.modules.CBAM.html#braindecode.modules.CBAM)(in_channels, reduction_rate, kernel_size)                                                              | Convolutional Block Attention Module from [[R8389a3af090c-Woo2018]](generated/attention/braindecode.modules.CBAM.html#r8389a3af090c-woo2018).                                                                                                              |
+| [`ECA`](generated/attention/braindecode.modules.ECA.html#braindecode.modules.ECA)(in_channels, kernel_size)                                                                                 | Efficient Channel Attention [[R18399df6eede-Wang2021]](generated/attention/braindecode.modules.ECA.html#r18399df6eede-wang2021).                                                                                                                           |
+| [`FCA`](generated/attention/braindecode.modules.FCA.html#braindecode.modules.FCA)(in_channels[, seq_len, reduction_rate, ...])                                                              | Frequency Channel Attention Networks from [[R7a6c40ff4f0b-Qin2021]](generated/attention/braindecode.modules.FCA.html#r7a6c40ff4f0b-qin2021).                                                                                                               |
+| [`GCT`](generated/attention/braindecode.modules.GCT.html#braindecode.modules.GCT)(in_channels)                                                                                              | Gated Channel Transformation from [[R977e9a24fcb7-Yang2020]](generated/attention/braindecode.modules.GCT.html#r977e9a24fcb7-yang2020).                                                                                                                     |
+| [`SRM`](generated/attention/braindecode.modules.SRM.html#braindecode.modules.SRM)(in_channels[, use_mlp, reduction_rate, bias])                                                             | Attention module from [[R94e1b7c716d1-Lee2019]](generated/attention/braindecode.modules.SRM.html#r94e1b7c716d1-lee2019).                                                                                                                                   |
+| [`CATLite`](generated/attention/braindecode.modules.CATLite.html#braindecode.modules.CATLite)(in_channels, reduction_rate[, bias])                                                          | Modification of CAT without the convolutional layer from [[R1d30135f2545-Wu2023]](generated/attention/braindecode.modules.CATLite.html#r1d30135f2545-wu2023).                                                                                              |
+| [`CrissCrossTransformerEncoderLayer`](generated/attention/braindecode.modules.CrissCrossTransformerEncoderLayer.html#braindecode.modules.CrissCrossTransformerEncoderLayer)(d_model, nhead) | **Criss-Cross Transformer Encoder Layer** implementing the criss-cross attention mechanism proposed in Wang et al. (2025) [[Rbc3ec1b36457-cbramod]](generated/attention/braindecode.modules.CrissCrossTransformerEncoderLayer.html#rbc3ec1b36457-cbramod). |
+| [`EncNet`](generated/attention/braindecode.modules.EncNet.html#braindecode.modules.EncNet)(in_channels, n_codewords)                                                                        | Context Encoding for Semantic Segmentation from [[R13609999c674-Zhang2018]](generated/attention/braindecode.modules.EncNet.html#r13609999c674-zhang2018).                                                                                                  |
+| [`GatherExcite`](generated/attention/braindecode.modules.GatherExcite.html#braindecode.modules.GatherExcite)(in_channels[, seq_len, ...])                                                   | Gather-Excite Networks from [[Re3d24ebdda8b-Hu2018b]](generated/attention/braindecode.modules.GatherExcite.html#re3d24ebdda8b-hu2018b).                                                                                                                    |
+| [`GSoP`](generated/attention/braindecode.modules.GSoP.html#braindecode.modules.GSoP)(in_channels, reduction_rate[, bias])                                                                   | Global Second-order Pooling Convolutional Networks from [[Reb98cd67024f-Gao2018]](generated/attention/braindecode.modules.GSoP.html#reb98cd67024f-gao2018).                                                                                                |
+| [`MultiHeadAttention`](generated/attention/braindecode.modules.MultiHeadAttention.html#braindecode.modules.MultiHeadAttention)(emb_size, num_heads[, ...])                                  | Multi-head self-attention block.                                                                                                                                                                                                                           |
+| [`SqueezeAndExcitation`](generated/attention/braindecode.modules.SqueezeAndExcitation.html#braindecode.modules.SqueezeAndExcitation)(in_channels, reduction_rate)                           | Squeeze-and-Excitation Networks from [[R0b6baaf6da0f-Hu2018]](generated/attention/braindecode.modules.SqueezeAndExcitation.html#r0b6baaf6da0f-hu2018).                                                                                                     |
 
 <a id="blocks"></a>
 
@@ -472,6 +484,7 @@ perceptrons (MLPs) and inception blocks.
 | [`FeedForwardBlock`](generated/blocks/braindecode.modules.FeedForwardBlock.html#braindecode.modules.FeedForwardBlock)(emb_size, expansion, drop_p) | Feedforward network block.                                                                                                                                                                                                           |
 | [`InceptionBlock`](generated/blocks/braindecode.modules.InceptionBlock.html#braindecode.modules.InceptionBlock)(branches)                          | Inception block module.                                                                                                                                                                                                              |
 | [`PatchTokenizer`](generated/blocks/braindecode.modules.PatchTokenizer.html#braindecode.modules.PatchTokenizer)(patch_size, n_times[, ...])        | Tokenize an EEG signal into non-overlapping temporal patches.                                                                                                                                                                        |
+| [`TDSConvEncoder`](generated/blocks/braindecode.modules.TDSConvEncoder.html#braindecode.modules.TDSConvEncoder)(num_features[, ...])               | Stack time-depth-separable convolution and feed-forward blocks.                                                                                                                                                                      |
 
 <a id="channels"></a>
 
@@ -502,8 +515,22 @@ constraints and pooling layers.
 | [`CausalConv1d`](generated/convolution/braindecode.modules.CausalConv1d.html#braindecode.modules.CausalConv1d)(in_channels, out_channels, ...)              | Causal 1-dimensional convolution                                                |
 | [`ChebyshevGraphConv`](generated/convolution/braindecode.modules.ChebyshevGraphConv.html#braindecode.modules.ChebyshevGraphConv)(in_features, ...)          | Apply a Chebyshev spectral convolution to graph signals.                        |
 | [`CombinedConv`](generated/convolution/braindecode.modules.CombinedConv.html#braindecode.modules.CombinedConv)(in_chans[, n_filters_time, ...])             | Merged convolutional layer for temporal and spatial convs in Deep4/ShallowFBCSP |
+| [`Conv1dWithConstraint`](generated/convolution/braindecode.modules.Conv1dWithConstraint.html#braindecode.modules.Conv1dWithConstraint)(\*args[, max_norm])  | 1D convolution with max-norm constraint on the weights.                         |
 | [`Conv2dWithConstraint`](generated/convolution/braindecode.modules.Conv2dWithConstraint.html#braindecode.modules.Conv2dWithConstraint)(\*args[, max_norm])  | 2D convolution with max-norm constraint on the weights.                         |
 | [`DepthwiseConv2d`](generated/convolution/braindecode.modules.DepthwiseConv2d.html#braindecode.modules.DepthwiseConv2d)(in_channels[, ...])                 | Depthwise convolution layer.                                                    |
+
+<a id="dance"></a>
+
+### DANCE
+
+Dilated convolutional front end and Perceiver latent bottleneck from
+[`DANCE`](generated/braindecode.models.DANCE.html#braindecode.models.DANCE).
+
+`braindecode.modules.dance_modules`:
+
+| [`Perceiver`](generated/dance_modules/braindecode.modules.Perceiver.html#braindecode.modules.Perceiver)([input_dim, num_latents, ...])       | Perceiver cross-attention bottleneck to a fixed latent grid.   |
+|----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
+| [`SimpleConv`](generated/dance_modules/braindecode.modules.SimpleConv.html#braindecode.modules.SimpleConv)(in_channels[, out_channels, ...]) | Dilated temporal convolutional front end used by DANCE.        |
 
 <a id="filter"></a>
 
@@ -540,6 +567,7 @@ input shapes and dimensions.
 | [`Residual`](generated/layers/braindecode.modules.Residual.html#braindecode.modules.Residual)(fn[, drop_path])                                                                 | Residual connection `x + drop_path(fn(x))`.                                                                                                                                                                                          |
 | [`Ensure4d`](generated/layers/braindecode.modules.Ensure4d.html#braindecode.modules.Ensure4d)(\*args, \*\*kwargs)                                                              | Ensure the input tensor has 4 dimensions.                                                                                                                                                                                            |
 | [`FourierEmb`](generated/layers/braindecode.modules.FourierEmb.html#braindecode.modules.FourierEmb)([dimension, margin])                                                       | 2D Fourier positional embedding over electrode `(x, y)` in `[0, 1]`.                                                                                                                                                                 |
+| [`SqueezeFinalOutput`](generated/layers/braindecode.modules.SqueezeFinalOutput.html#braindecode.modules.SqueezeFinalOutput)()                                                  | Removes empty dimension at end and potentially removes empty time dimension.                                                                                                                                                         |
 | [`SubjectLayers`](generated/layers/braindecode.modules.SubjectLayers.html#braindecode.modules.SubjectLayers)(in_channels, out_channels, ...)                                   | Per-subject linear transformation layer.                                                                                                                                                                                             |
 | [`TimeDistributed`](generated/layers/braindecode.modules.TimeDistributed.html#braindecode.modules.TimeDistributed)(module)                                                     | Apply module on multiple windows.                                                                                                                                                                                                    |
 
@@ -556,6 +584,18 @@ initializations.
 | [`LinearWithConstraint`](generated/linear/braindecode.modules.LinearWithConstraint.html#braindecode.modules.LinearWithConstraint)(\*args[, max_norm])   | Linear layer with max-norm constraint on the weights.   |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
 | [`MaxNormLinear`](generated/linear/braindecode.modules.MaxNormLinear.html#braindecode.modules.MaxNormLinear)(in_features, out_features[, ...])          | Linear layer with MaxNorm constraining on weights.      |
+
+<a id="parametrization"></a>
+
+### Parametrization
+
+Max-norm weight parametrizations for linear and convolutional layers.
+
+`braindecode.modules.parametrization`:
+
+| [`MaxNorm`](generated/parametrization/braindecode.modules.MaxNorm.html#braindecode.modules.MaxNorm)([max_norm_val, eps])                         | Max-norm constraint on the weights of each output unit.                           |
+|--------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| [`MaxNormParametrize`](generated/parametrization/braindecode.modules.MaxNormParametrize.html#braindecode.modules.MaxNormParametrize)([max_norm]) | Enforce a max‑norm constraint on the rows of a weight tensor via parametrization. |
 
 <a id="quantization"></a>
 
@@ -658,17 +698,21 @@ The functional module contains various functions that can be used like functiona
 | [`check_ch_mask`](generated/braindecode.functional.check_ch_mask.html#braindecode.functional.check_ch_mask)(ch_mask, x)                                                          | Validate the channel mask of a padded batch.                                                                                                                      |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`check_n_chans`](generated/braindecode.functional.check_n_chans.html#braindecode.functional.check_n_chans)(x, n_chans, model[, hint])                                           | Check that the input has the channels a model was built for.                                                                                                      |
+| [`daubechies_filters`](generated/braindecode.functional.daubechies_filters.html#braindecode.functional.daubechies_filters)(n_vanishing)                                          | Daubechies `db<n_vanishing>` wavelet decomposition filters.                                                                                                       |
 | [`derivation_matrix`](generated/braindecode.functional.derivation_matrix.html#braindecode.functional.derivation_matrix)(ch_names[, electrodes])                                  | Each channel as a row over electrode potentials.                                                                                                                  |
 | [`drop_path`](generated/braindecode.functional.drop_path.html#braindecode.functional.drop_path)(x[, drop_prob, training, ...])                                                   | Drop paths (Stochastic Depth) per sample.                                                                                                                         |
+| [`dwt_max_level`](generated/braindecode.functional.dwt_max_level.html#braindecode.functional.dwt_max_level)(n_times, filter_len)                                                 | Maximum number of discrete wavelet decomposition levels.                                                                                                          |
 | [`exact_derivation`](generated/braindecode.functional.exact_derivation.html#braindecode.functional.exact_derivation)(target, inputs[, atol])                                     | `W` with `W @ x` the `target` channels, from the `inputs` `x`.                                                                                                    |
 | [`fft_conv1d`](generated/braindecode.functional.fft_conv1d.html#braindecode.functional.fft_conv1d)(x, weight[, bias])                                                            | `F.conv1d(x, weight, bias, padding="same")` computed with FFTs.                                                                                                   |
 | [`glorot_weight_zero_bias`](generated/braindecode.functional.glorot_weight_zero_bias.html#braindecode.functional.glorot_weight_zero_bias)(model)                                 | Set the weights of BatchNorm layers to one and all biases to zero.                                                                                                |
 | [`hilbert_freq`](generated/braindecode.functional.hilbert_freq.html#braindecode.functional.hilbert_freq)(x[, forward_fourier, n_times])                                          | Compute the Hilbert transform using PyTorch, separating the real and imaginary parts.                                                                             |
-| [`identity`](generated/braindecode.functional.identity.html#braindecode.functional.identity)(x)                                                                                  |                                                                                                                                                                   |
+| [`identity`](generated/braindecode.functional.identity.html#braindecode.functional.identity)(x)                                                                                  | Return `x` unchanged.                                                                                                                                             |
+| [`iou_1d`](generated/braindecode.functional.iou_1d.html#braindecode.functional.iou_1d)(s1, e1, s2, e2[, eps])                                                                    | ELEMENTWISE 1-D temporal IoU.                                                                                                                                     |
 | [`masked_group_norm`](generated/braindecode.functional.masked_group_norm.html#braindecode.functional.masked_group_norm)(x, num_groups[, mask, ...])                              | Group normalization with statistics over the entries a mask flags.                                                                                                |
 | [`masked_mean`](generated/braindecode.functional.masked_mean.html#braindecode.functional.masked_mean)(x, mask, dim)                                                              | Mean over `dim` of the entries a mask flags.                                                                                                                      |
 | [`pack_channels`](generated/braindecode.functional.pack_channels.html#braindecode.functional.pack_channels)(x[, ch_mask])                                                        | Merge the batch and channel axes and drop the padded channels.                                                                                                    |
 | [`pad_or_crop_to_patches`](generated/braindecode.functional.pad_or_crop_to_patches.html#braindecode.functional.pad_or_crop_to_patches)(x, patch_size[, ...])                     | Right zero-pad or crop the last axis so the patches tile it.                                                                                                      |
+| [`pairwise_iou_1d`](generated/braindecode.functional.pairwise_iou_1d.html#braindecode.functional.pairwise_iou_1d)(s1, e1, s2, e2[, eps])                                         | PAIRWISE 1-D temporal IoU.                                                                                                                                        |
 | [`patch_count`](generated/braindecode.functional.patch_count.html#braindecode.functional.patch_count)(n_times, patch_size[, ...])                                                | Number of patches cut from `n_times` samples.                                                                                                                     |
 | [`plv_time`](generated/braindecode.functional.plv_time.html#braindecode.functional.plv_time)(x[, forward_fourier, epsilon, n_times])                                             | Compute the Phase Locking Value (PLV) metric in the time domain.                                                                                                  |
 | [`prefer_fft_conv`](generated/braindecode.functional.prefer_fft_conv.html#braindecode.functional.prefer_fft_conv)(x, kernel_size)                                                | Whether [`fft_conv1d()`](generated/braindecode.functional.fft_conv1d.html#braindecode.functional.fft_conv1d) is expected to beat a direct convolution.            |
@@ -684,8 +728,9 @@ The functional module contains various functions that can be used like functiona
 | [`scaled_dot_product_attention`](generated/braindecode.functional.scaled_dot_product_attention.html#braindecode.functional.scaled_dot_product_attention)(query, key, value)      | `F.scaled_dot_product_attention`, or the textbook op order (`exact`).                                                                                             |
 | [`sinusoidal_positional_encoding`](generated/braindecode.functional.sinusoidal_positional_encoding.html#braindecode.functional.sinusoidal_positional_encoding)(n_positions, dim) | Fixed sine/cosine positional-encoding table of shape `(n_positions, dim)`.                                                                                        |
 | [`spectral_input`](generated/braindecode.functional.spectral_input.html#braindecode.functional.spectral_input)(x[, dtype])                                                       | Prepare `x` for an FFT, STFT or eigendecomposition.                                                                                                               |
-| [`square`](generated/braindecode.functional.square.html#braindecode.functional.square)(x)                                                                                        |                                                                                                                                                                   |
+| [`square`](generated/braindecode.functional.square.html#braindecode.functional.square)(x)                                                                                        | Square each element of `x`.                                                                                                                                       |
 | [`unpack_channels`](generated/braindecode.functional.unpack_channels.html#braindecode.functional.unpack_channels)(x, ch_mask, n_chans)                                           | Split the output of [`pack_channels()`](generated/braindecode.functional.pack_channels.html#braindecode.functional.pack_channels) back into samples and channels. |
+| [`wavelet_decomposition`](generated/braindecode.functional.wavelet_decomposition.html#braindecode.functional.wavelet_decomposition)(x, filters[, n_levels])                      | Multilevel discrete wavelet decomposition with periodic boundary.                                                                                                 |
 | [`zscore`](generated/braindecode.functional.zscore.html#braindecode.functional.zscore)(x[, dim, eps, min_std, correction])                                                       | Standardize `x` along `dim` with its own mean and standard deviation.                                                                                             |
 
 <a id="datasets"></a>
@@ -702,11 +747,12 @@ Raw and MNE Epochs.
 
 ### Base classes
 
-| [`BaseConcatDataset`](generated/braindecode.datasets.BaseConcatDataset.html#braindecode.datasets.BaseConcatDataset)(list_of_ds[, ...])   | A base class for concatenated datasets.                        |
-|------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| [`RecordDataset`](generated/braindecode.datasets.RecordDataset.html#braindecode.datasets.RecordDataset)([description, transform])        |                                                                |
-| [`RawDataset`](generated/braindecode.datasets.RawDataset.html#braindecode.datasets.RawDataset)(raw[, description, target_name, ...])     | Returns samples from an mne.io.Raw object along with a target. |
-| [`WindowsDataset`](generated/braindecode.datasets.WindowsDataset.html#braindecode.datasets.WindowsDataset)(windows[, description, ...])  | Returns windows from an mne.Epochs object along with a target. |
+| [`BaseConcatDataset`](generated/braindecode.datasets.BaseConcatDataset.html#braindecode.datasets.BaseConcatDataset)(list_of_ds[, ...])    | A base class for concatenated datasets.                                          |
+|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| [`RecordDataset`](generated/braindecode.datasets.RecordDataset.html#braindecode.datasets.RecordDataset)([description, transform])         | Base class for single-recording Braindecode datasets.                            |
+| [`RawDataset`](generated/braindecode.datasets.RawDataset.html#braindecode.datasets.RawDataset)(raw[, description, target_name, ...])      | Returns samples from an mne.io.Raw object along with a target.                   |
+| [`EEGWindowsDataset`](generated/braindecode.datasets.EEGWindowsDataset.html#braindecode.datasets.EEGWindowsDataset)(raw, metadata[, ...]) | Returns windows from an mne.Raw object, its window indices, along with a target. |
+| [`WindowsDataset`](generated/braindecode.datasets.WindowsDataset.html#braindecode.datasets.WindowsDataset)(windows[, description, ...])   | Returns windows from an mne.Epochs object along with a target.                   |
 
 <a id="common-datasets"></a>
 
@@ -769,15 +815,15 @@ dataset loading and Hugging Face Hub push/pull functionality.
 
 ### Core Functions
 
-| [`preprocess`](generated/braindecode.preprocessing.preprocess.html#braindecode.preprocessing.preprocess)(concat_ds, preprocessors[, ...])                                                      | Apply preprocessors to a concat dataset.                 |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
-| [`Preprocessor`](generated/braindecode.preprocessing.Preprocessor.html#braindecode.preprocessing.Preprocessor)(fn, \*[, apply_on_array])                                                       | Preprocessor for an MNE Raw or Epochs object.            |
-| [`create_windows_from_events`](generated/braindecode.preprocessing.create_windows_from_events.html#braindecode.preprocessing.create_windows_from_events)(concat_ds[, ...])                     | Create windows based on events in mne.Raw.               |
-| [`create_fixed_length_windows`](generated/braindecode.preprocessing.create_fixed_length_windows.html#braindecode.preprocessing.create_fixed_length_windows)(concat_ds[, ...])                  | Windower that creates sliding windows.                   |
-| [`create_windows_from_target_channels`](generated/braindecode.preprocessing.create_windows_from_target_channels.html#braindecode.preprocessing.create_windows_from_target_channels)(concat_ds) |                                                          |
-| [`exponential_moving_demean`](generated/braindecode.preprocessing.exponential_moving_demean.html#braindecode.preprocessing.exponential_moving_demean)(data[, ...])                             | Perform exponential moving demeaning.                    |
-| [`exponential_moving_standardize`](generated/braindecode.preprocessing.exponential_moving_standardize.html#braindecode.preprocessing.exponential_moving_standardize)(data[, ...])              | Perform exponential moving standardization.              |
-| [`filterbank`](generated/braindecode.preprocessing.filterbank.html#braindecode.preprocessing.filterbank)(raw, frequency_bands[, ...])                                                          | Applies multiple bandpass filters to the signals in raw. |
+| [`preprocess`](generated/braindecode.preprocessing.preprocess.html#braindecode.preprocessing.preprocess)(concat_ds, preprocessors[, ...])                                                      | Apply preprocessors to a concat dataset.                              |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| [`Preprocessor`](generated/braindecode.preprocessing.Preprocessor.html#braindecode.preprocessing.Preprocessor)(fn, \*[, apply_on_array])                                                       | Preprocessor for an MNE Raw or Epochs object.                         |
+| [`create_windows_from_events`](generated/braindecode.preprocessing.create_windows_from_events.html#braindecode.preprocessing.create_windows_from_events)(concat_ds[, ...])                     | Create windows based on events in mne.Raw.                            |
+| [`create_fixed_length_windows`](generated/braindecode.preprocessing.create_fixed_length_windows.html#braindecode.preprocessing.create_fixed_length_windows)(concat_ds[, ...])                  | Windower that creates sliding windows.                                |
+| [`create_windows_from_target_channels`](generated/braindecode.preprocessing.create_windows_from_target_channels.html#braindecode.preprocessing.create_windows_from_target_channels)(concat_ds) | Create windows ending at non-`NaN` samples in `misc` target channels. |
+| [`exponential_moving_demean`](generated/braindecode.preprocessing.exponential_moving_demean.html#braindecode.preprocessing.exponential_moving_demean)(data[, ...])                             | Perform exponential moving demeaning.                                 |
+| [`exponential_moving_standardize`](generated/braindecode.preprocessing.exponential_moving_standardize.html#braindecode.preprocessing.exponential_moving_standardize)(data[, ...])              | Perform exponential moving standardization.                           |
+| [`filterbank`](generated/braindecode.preprocessing.filterbank.html#braindecode.preprocessing.filterbank)(raw, frequency_bands[, ...])                                                          | Applies multiple bandpass filters to the signals in raw.              |
 
 <a id="channel-scaling-preprocessing"></a>
 
