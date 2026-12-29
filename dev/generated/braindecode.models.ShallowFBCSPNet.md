@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [5b7de5fc36cae03e8e367fa39a1151a928230907](https://github.com/braindecode/braindecode/tree/5b7de5fc36cae03e8e367fa39a1151a928230907)
+Source commit: [824befb79f6ed5f54873ce4621edf0e309e1c5b7](https://github.com/braindecode/braindecode/tree/824befb79f6ed5f54873ce4621edf0e309e1c5b7)
 
 Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/generated/braindecode.models.ShallowFBCSPNet.html)
 
