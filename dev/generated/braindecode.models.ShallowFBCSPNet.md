@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [a941b739f4bbcbe9a10d57b6c8f131682d39ff71](https://github.com/braindecode/braindecode/tree/a941b739f4bbcbe9a10d57b6c8f131682d39ff71)
+Source commit: [3f1c713e11382e79ede5c78d95dd92d18f65d9e3](https://github.com/braindecode/braindecode/tree/3f1c713e11382e79ede5c78d95dd92d18f65d9e3)
 
 Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/generated/braindecode.models.ShallowFBCSPNet.html)
 
@@ -37,12 +37,12 @@ Model described in [[Schirrmeister2017]](#r9432a19f6121-schirrmeister2017).
   * **conv_nonlin** ([`type`](https://docs.python.org/3/builtins/functions.html#type)[[`Module`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module)] | [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)) – Non-linear module class to be used after convolution layers.
     For backward compatibility, callables are also accepted and wrapped
     with [`Expression`](wrapper/braindecode.modules.Expression.html#braindecode.modules.Expression).
-  * **pool_mode** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Method to use on pooling layers. “max” or “mean”.
+  * **pool_mode** ([`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[`'mean'`, `'max'`]) – Method to use on pooling layers. “max” or “mean”.
   * **activation_pool_nonlin** ([`type`](https://docs.python.org/3/builtins/functions.html#type)[[`Module`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module)]) – Non-linear module class to be used after pooling layers.
   * **split_first_layer** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Split first layer into temporal and spatial layers (True) or just use temporal (False).
     There would be no non-linearity between the split layers.
   * **batch_norm** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to use batch normalisation.
-  * **batch_norm_alpha** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Momentum for BatchNorm2d.
+  * **batch_norm_alpha** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]) – Momentum for BatchNorm2d.
   * **drop_prob** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Dropout probability.
   * **chs_info** ([`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Information about each individual EEG channel. This should be filled with
     `info["chs"]`. Refer to [`mne.Info`](https://mne.tools/stable/generated/mne.Info.html#mne.Info) for more details.

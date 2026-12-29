@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [a941b739f4bbcbe9a10d57b6c8f131682d39ff71](https://github.com/braindecode/braindecode/tree/a941b739f4bbcbe9a10d57b6c8f131682d39ff71)
+Source commit: [3f1c713e11382e79ede5c78d95dd92d18f65d9e3](https://github.com/braindecode/braindecode/tree/3f1c713e11382e79ede5c78d95dd92d18f65d9e3)
 
 Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/braindecode.models.EEGNet.html)
 
@@ -69,8 +69,8 @@ The architecture is deliberately small (temporal convolutional and spatial patte
   * **n_outputs** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Number of outputs of the model. This is the number of classes
     in the case of classification.
   * **n_times** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Number of time samples of the input window.
-  * **final_conv_length** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`int`](https://docs.python.org/3/builtins/functions.html#int)) – Length of the final convolution layer. If “auto”, it is set based on n_times.
-  * **pool_mode** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Pooling method to use in pooling layers.
+  * **final_conv_length** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[`'auto'`], [`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Length of the final convolution layer. If “auto”, it is set based on n_times.
+  * **pool_mode** ([`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[`'mean'`, `'max'`]) – Pooling method to use in pooling layers.
   * **F1** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Number of temporal filters in the first convolutional layer.
   * **D** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Depth multiplier for the depthwise convolution.
   * **F2** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Number of pointwise filters in the separable convolution. Usually set to `F1 * D`.
@@ -78,15 +78,15 @@ The architecture is deliberately small (temporal convolutional and spatial patte
   * **depthwise_kernel_length** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Length of the depthwise convolution kernel in the separable convolution.
   * **pool1_kernel_size** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Kernel size of the first pooling layer.
   * **pool2_kernel_size** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Kernel size of the second pooling layer.
-  * **conv_spatial_max_norm** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Maximum norm constraint for the spatial (depthwise) convolution.
+  * **conv_spatial_max_norm** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Maximum norm constraint for the spatial (depthwise) convolution.
   * **activation** ([`type`](https://docs.python.org/3/builtins/functions.html#type)[[`Module`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module)]) – Non-linear activation function to be used in the layers.
-  * **batch_norm_momentum** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Momentum for instance normalization in batch norm layers.
+  * **batch_norm_momentum** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]) – Momentum for instance normalization in batch norm layers.
   * **batch_norm_affine** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If True, batch norm has learnable affine parameters.
   * **batch_norm_eps** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Epsilon for numeric stability in batch norm layers.
   * **drop_prob** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Dropout probability.
   * **final_layer_with_constraint** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If `False`, uses a convolution-based classification layer. If `True`,
     apply a flattened linear layer with constraint on the weights norm as the final classification step.
-  * **norm_rate** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – Max-norm constraint value for the linear layer (used if `final_layer_conv=False`).
+  * **norm_rate** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]) – Max-norm constraint value for the linear layer (used if `final_layer_conv=False`).
   * **chs_info** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Dict`](https://docs.python.org/3/library/typing.html#typing.Dict)]]) – Information about each individual EEG channel. This should be filled with
     `info["chs"]`. Refer to [`mne.Info`](https://mne.tools/stable/generated/mne.Info.html#mne.Info) for more details.
   * **input_window_seconds** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Length of the input window in seconds.
