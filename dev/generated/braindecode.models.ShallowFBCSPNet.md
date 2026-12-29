@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [824befb79f6ed5f54873ce4621edf0e309e1c5b7](https://github.com/braindecode/braindecode/tree/824befb79f6ed5f54873ce4621edf0e309e1c5b7)
+Source commit: [9a6367b24440305c545eed51867848fe04e1cd4e](https://github.com/braindecode/braindecode/tree/9a6367b24440305c545eed51867848fe04e1cd4e)
 
 Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/generated/braindecode.models.ShallowFBCSPNet.html)
 
@@ -70,6 +70,9 @@ Human Brain Mapping , Aug. 2017.
 Online: [http://dx.doi.org/10.1002/hbm.23730](http://dx.doi.org/10.1002/hbm.23730)
 
 
+
+#### Versionadded
+Added in version 0.5.
 
 ### Hugging Face Hub integration
 

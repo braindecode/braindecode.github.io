@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [824befb79f6ed5f54873ce4621edf0e309e1c5b7](https://github.com/braindecode/braindecode/tree/824befb79f6ed5f54873ce4621edf0e309e1c5b7)
+Source commit: [9a6367b24440305c545eed51867848fe04e1cd4e](https://github.com/braindecode/braindecode/tree/9a6367b24440305c545eed51867848fe04e1cd4e)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -197,7 +197,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`BBL`](generated/braindecode.models.BBL.html#braindecode.models.BBL)([n_outputs, n_chans, chs_info, n_times, ...])                                    | BBL from Jayalath et al. (2025) [[R418bbebb3dfb-bbl]](generated/braindecode.models.BBL.html#r418bbebb3dfb-bbl).                                                                                      |
 | [`BDTCN`](generated/braindecode.models.BDTCN.html#braindecode.models.BDTCN)([n_chans, n_outputs, chs_info, ...])                                       | Braindecode TCN from Gemein, L et al (2020) [[Rd56781dc6fcb-gemein2020]](generated/braindecode.models.BDTCN.html#rd56781dc6fcb-gemein2020).                                                          |
 | [`BENDR`](generated/braindecode.models.BENDR.html#braindecode.models.BENDR)([n_chans, n_outputs, n_times, ...])                                        | BENDR (BErt-inspired Neural Data Representations) from Kostas et al (2021) [[R26ccbd70a49a-bendr]](generated/braindecode.models.BENDR.html#r26ccbd70a49a-bendr).                                     |
-| [`BIOT`](generated/braindecode.models.BIOT.html#braindecode.models.BIOT)([embed_dim, num_heads, num_layers, ...])                                      | BIOT from Yang et al (2023) [[R606e26b38fe6-Yang2023]](generated/braindecode.models.BIOT.html#r606e26b38fe6-yang2023)                                                                                |
+| [`BIOT`](generated/braindecode.models.BIOT.html#braindecode.models.BIOT)([embed_dim, num_heads, n_layers, ...])                                        | BIOT from Yang et al (2023) [[R606e26b38fe6-Yang2023]](generated/braindecode.models.BIOT.html#r606e26b38fe6-yang2023)                                                                                |
 | [`BrainBERT`](generated/braindecode.models.BrainBERT.html#braindecode.models.BrainBERT)([hidden_dim, ffn_dim, n_layers, ...])                          | BrainBERT from Wang et al. (2023) [[Rf54fa634480e-BrainBERT2023]](generated/braindecode.models.BrainBERT.html#rf54fa634480e-brainbert2023).                                                          |
 | [`BrainModule`](generated/braindecode.models.BrainModule.html#braindecode.models.BrainModule)([n_chans, n_outputs, n_times, ...])                      | BrainModule from [[Rf869b8ed6368-brainmagick]](generated/braindecode.models.BrainModule.html#rf869b8ed6368-brainmagick), also known as SimpleConv.                                                   |
 | [`BrainOF`](generated/braindecode.models.BrainOF.html#braindecode.models.BrainOF)([n_outputs, n_chans, chs_info, ...])                                 | BrainOF from Guo et al (2026) [[R4553092da75f-brainof]](generated/braindecode.models.BrainOF.html#r4553092da75f-brainof).                                                                            |
@@ -824,6 +824,21 @@ dataset loading and Hugging Face Hub push/pull functionality.
 | [`exponential_moving_demean`](generated/braindecode.preprocessing.exponential_moving_demean.html#braindecode.preprocessing.exponential_moving_demean)(data[, ...])                             | Perform exponential moving demeaning.                                 |
 | [`exponential_moving_standardize`](generated/braindecode.preprocessing.exponential_moving_standardize.html#braindecode.preprocessing.exponential_moving_standardize)(data[, ...])              | Perform exponential moving standardization.                           |
 | [`filterbank`](generated/braindecode.preprocessing.filterbank.html#braindecode.preprocessing.filterbank)(raw, frequency_bands[, ...])                                                          | Applies multiple bandpass filters to the signals in raw.              |
+
+<a id="reviewing-independent-components"></a>
+
+### Reviewing independent components
+
+| [`ICLabel`](generated/braindecode.preprocessing.ICLabel.html#braindecode.preprocessing.ICLabel)([variant])   | ICLabel from Pion-Tonachini et al. (2019) [[Rfba2d14cb7dc-iclabel2019]](generated/braindecode.preprocessing.ICLabel.html#rfba2d14cb7dc-iclabel2019).   |
+|--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+Use [`ICLabel`](generated/braindecode.preprocessing.ICLabel.html#braindecode.preprocessing.ICLabel) to review seven probabilities per EEG component before windowing.
+For the default network, MNE-ICALabel also provides `iclabel_label_components(inst,
+ica, inplace=False)`. For a specific eye or heart artifact with a reference channel,
+MNE’s `ICA.find_bads_eog` or `ICA.find_bads_ecg` can instead rank components against
+the reference. Inspect candidates before applying exclusions. Keep the ICA fit and any
+data-driven selection of thresholds within the training split when evaluating an
+inductive decoder.
 
 <a id="channel-scaling-preprocessing"></a>
 
