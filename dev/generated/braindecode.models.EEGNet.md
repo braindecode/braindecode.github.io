@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [a180ffb18f194c88050d72708fca744bdf803cd7](https://github.com/braindecode/braindecode/tree/a180ffb18f194c88050d72708fca744bdf803cd7)
+Source commit: [4bd64a7d200e026d3c9f6a89b060d53d62f1d8e9](https://github.com/braindecode/braindecode/tree/4bd64a7d200e026d3c9f6a89b060d53d62f1d8e9)
 
 Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/braindecode.models.EEGNet.html)
 
@@ -12,7 +12,7 @@ Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/b
 
 # braindecode.models.EEGNet
 
-### *class* braindecode.models.EEGNet(n_chans=None, n_outputs=None, n_times=None, final_conv_length='auto', pool_mode='mean', F1=8, D=2, F2=None, kernel_length=64, \*, depthwise_kernel_length=16, pool1_kernel_size=4, pool2_kernel_size=8, conv_spatial_max_norm=1, activation=<class 'torch.nn.modules.activation.ELU'>, batch_norm_momentum=0.01, batch_norm_affine=True, batch_norm_eps=0.001, drop_prob=0.25, final_layer_with_constraint=False, norm_rate=0.25, chs_info=None, input_window_seconds=None, sfreq=None, \*\*kwargs)
+### *class* braindecode.models.EEGNet(n_chans=None, n_outputs=None, n_times=None, final_conv_length='auto', pool_mode='mean', F1=8, D=2, F2=None, kernel_length=64, \*, depthwise_kernel_length=16, pool1_kernel_size=4, pool2_kernel_size=8, conv_spatial_max_norm=1, activation=<class 'torch.nn.modules.activation.ELU'>, batch_norm_momentum=0.01, batch_norm_affine=True, batch_norm_eps=0.001, drop_prob=0.25, final_layer_with_constraint=False, norm_rate=0.25, chs_info=None, input_window_seconds=None, sfreq=None)
 
 EEGNet model from Lawhern et al (2018) [[Lawhern2018]](#rffa56cc934a8-lawhern2018).
 
@@ -91,7 +91,6 @@ The architecture is deliberately small (temporal convolutional and spatial patte
     `info["chs"]`. Refer to [`mne.Info`](https://mne.tools/stable/generated/mne.Info.html#mne.Info) for more details.
   * **input_window_seconds** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Length of the input window in seconds.
   * **sfreq** ([`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Sampling frequency of the EEG recordings.
-  * **\*\*kwargs** ([`Any`](https://docs.python.org/3/library/typing.html#typing.Any)) – The description is missing.
 * **Raises:**
   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If some input signal-related parameters are not specified: and can not be inferred.
 

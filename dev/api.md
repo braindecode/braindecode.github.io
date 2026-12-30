@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [a180ffb18f194c88050d72708fca744bdf803cd7](https://github.com/braindecode/braindecode/tree/a180ffb18f194c88050d72708fca744bdf803cd7)
+Source commit: [4bd64a7d200e026d3c9f6a89b060d53d62f1d8e9](https://github.com/braindecode/braindecode/tree/4bd64a7d200e026d3c9f6a89b060d53d62f1d8e9)
 
 Canonical HTML: [API and model input conventions](https://braindecode.org/dev/api.html)
 
@@ -216,7 +216,7 @@ and the [Uploading and downloading datasets to Hugging Face Hub](auto_examples/d
 | [`DIVER1`](generated/braindecode.models.DIVER1.html#braindecode.models.DIVER1)([n_outputs, n_chans, chs_info, ...])                                    | DIVER-1 from Han et al. (2025) [[Raa6ac0ab42e7-Han2025]](generated/braindecode.models.DIVER1.html#raa6ac0ab42e7-han2025).                                                                            |
 | [`DuIN`](generated/braindecode.models.DuIN.html#braindecode.models.DuIN)([n_outputs, n_chans, chs_info, ...])                                          | Du-IN from Zheng et al. (2024) [[R23b5281b4d86-DuIN2024]](generated/braindecode.models.DuIN.html#r23b5281b4d86-duin2024).                                                                            |
 | [`Deep4Net`](generated/braindecode.models.Deep4Net.html#braindecode.models.Deep4Net)([n_chans, n_outputs, n_times, ...])                               | Deep ConvNet model from Schirrmeister et al (2017) [[Rb8ef6c2733ce-Schirrmeister2017]](generated/braindecode.models.Deep4Net.html#rb8ef6c2733ce-schirrmeister2017).                                  |
-| [`DeepSleepNet`](generated/braindecode.models.DeepSleepNet.html#braindecode.models.DeepSleepNet)([n_outputs, return_feats, ...])                       | DeepSleepNet from Supratak et al (2017) [[R28b528aca953-Supratak2017]](generated/braindecode.models.DeepSleepNet.html#r28b528aca953-supratak2017).                                                   |
+| [`DeepSleepNet`](generated/braindecode.models.DeepSleepNet.html#braindecode.models.DeepSleepNet)([n_outputs, n_chans, chs_info, ...])                  | DeepSleepNet from Supratak et al (2017) [[R28b528aca953-Supratak2017]](generated/braindecode.models.DeepSleepNet.html#r28b528aca953-supratak2017).                                                   |
 | [`DeepSOZ`](generated/braindecode.models.DeepSOZ.html#braindecode.models.DeepSOZ)([n_outputs, n_chans, chs_info, ...])                                 | DeepSOZ from Shama et al. (2023) [[R61d7495ff844-Shama2023]](generated/braindecode.models.DeepSOZ.html#r61d7495ff844-shama2023).                                                                     |
 | [`EEGConformer`](generated/braindecode.models.EEGConformer.html#braindecode.models.EEGConformer)([n_outputs, n_chans, ...])                            | EEG Conformer from Song et al (2022) [[Rd6c0fefc356a-song2022]](generated/braindecode.models.EEGConformer.html#rd6c0fefc356a-song2022).                                                              |
 | [`EEGCLIP`](generated/braindecode.models.EEGCLIP.html#braindecode.models.EEGCLIP)([n_outputs, n_chans, n_times, ...])                                  | Dual encoder for contrastive alignment of EEG and text [[R071b2450b709-eegclip]](generated/braindecode.models.EEGCLIP.html#r071b2450b709-eegclip).                                                   |
@@ -683,9 +683,8 @@ models with multiple outputs and wrappers for models with intermediate outputs.
 
 `braindecode.modules.wrapper`:
 
-| [`Expression`](generated/wrapper/braindecode.modules.Expression.html#braindecode.modules.Expression)(expression_fn)                                                 | Compute given expression on forward pass.                                     |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| [`IntermediateOutputWrapper`](generated/wrapper/braindecode.modules.IntermediateOutputWrapper.html#braindecode.modules.IntermediateOutputWrapper)(to_select, model) | Wraps network model such that outputs of intermediate layers can be returned. |
+| [`Expression`](generated/wrapper/braindecode.modules.Expression.html#braindecode.modules.Expression)(expression_fn)   | Compute given expression on forward pass.   |
+|-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
 
 <a id="functional"></a>
 
