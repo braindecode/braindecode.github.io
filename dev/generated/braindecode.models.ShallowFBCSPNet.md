@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [1d50b01dcef0d212000826e62c07acbea3a71ad2](https://github.com/braindecode/braindecode/tree/1d50b01dcef0d212000826e62c07acbea3a71ad2)
+Source commit: [b06d778f7f9755b64c0f74b4b7be9e83f13c532c](https://github.com/braindecode/braindecode/tree/b06d778f7f9755b64c0f74b4b7be9e83f13c532c)
 
 Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/generated/braindecode.models.ShallowFBCSPNet.html)
 
@@ -17,6 +17,17 @@ Canonical HTML: [ShallowFBCSPNet model reference](https://braindecode.org/dev/ge
 Shallow ConvNet model from Schirrmeister et al (2017) [[Schirrmeister2017]](#r9432a19f6121-schirrmeister2017).
 
 Convolution
+
+* **Application:**
+  General
+* **Modality:**
+  EEG
+* **Task:**
+  Prediction
+* **Inputs:**
+  n_chans, n_outputs, n_times
+* **Example:**
+  `ShallowFBCSPNet(n_chans=22, n_outputs=4, n_times=1000, sfreq=250)`
 
 ![ShallowNet Architecture](https://onlinelibrary.wiley.com/cms/asset/221ea375-6701-40d3-ab3f-e411aad62d9e/hbm23730-fig-0002-m.jpg)
 

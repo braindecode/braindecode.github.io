@@ -2,7 +2,7 @@ Braindecode package version: 2.2.0dev0
 
 Documentation scope: https://braindecode.org/dev/
 
-Source commit: [1d50b01dcef0d212000826e62c07acbea3a71ad2](https://github.com/braindecode/braindecode/tree/1d50b01dcef0d212000826e62c07acbea3a71ad2)
+Source commit: [b06d778f7f9755b64c0f74b4b7be9e83f13c532c](https://github.com/braindecode/braindecode/tree/b06d778f7f9755b64c0f74b4b7be9e83f13c532c)
 
 Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/braindecode.models.EEGNet.html)
 
@@ -17,6 +17,17 @@ Canonical HTML: [EEGNet model reference](https://braindecode.org/dev/generated/b
 EEGNet model from Lawhern et al (2018) [[Lawhern2018]](#rffa56cc934a8-lawhern2018).
 
 Convolution
+
+* **Application:**
+  General
+* **Modality:**
+  EEG
+* **Task:**
+  Prediction
+* **Sampling rate:**
+  128 Hz
+* **Example:**
+  `EEGNet(n_chans=22, n_outputs=4, n_times=512)`
 
 ![EEGNet Architecture](https://content.cld.iop.org/journals/1741-2552/15/5/056013/revision2/jneaace8cf01_hr.jpg)
 

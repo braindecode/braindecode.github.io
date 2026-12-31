@@ -48,7 +48,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=bb6ce337" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=9c669e1d" />
   
   
   <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
@@ -106,6 +106,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
   <script src="../../_static/cite.js" defer></script>
+  <script src="../../_static/navigation.js" defer></script>
+
+  
 
   
 
@@ -472,10 +475,7 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../universal_brain_modalities.html">Extract Universal Brain features from five recording modalities</a></li>
-</ul>
-<ul class="current nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 has-children"><a class="reference internal" href="../model_building/index.html">Basic model building and training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../model_building/plot_basic_training_epochs.html">Simple training on MNE epochs</a></li>
@@ -521,6 +521,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../advanced_training/plot_sae_reve.html">Sparse feature interventions in a pretrained REVE</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../advanced_training/plot_temporal_generalization.html">Temporal generalization with Braindecode</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../advanced_training/plot_transfer_learning.html">Transfer learning across EEG pathology datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../advanced_training/plot_universal_brain_modalities.html">Decode left and right flashes with Universal Brain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../advanced_training/plot_weight_audit.html">Auditing what a decoder relies on from its weights</a></li>
 </ul>
 </details></li>
@@ -603,6 +604,8 @@
 
 <div>
   
+  
+    
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-auto-examples-applied-examples-plot-seizure-alarm-chbmit-py"><span class="std std-ref">Go to the end</span></a>
@@ -720,6 +723,12 @@ microvolts. Only the alarm filters below are causal.</p>
 </span>    <span class="p">[</span><span class="n">load</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">sha</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">sha</span><span class="p">)</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">TRAIN</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">]</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb01/chb01_18.edf' to file '/home/runner/mne_data/chbmit/chb01_18.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb01/chb01_21.edf' to file '/home/runner/mne_data/chbmit/chb01_21.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb01/chb01_26.edf' to file '/home/runner/mne_data/chbmit/chb01_26.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb02/chb02_16.edf' to file '/home/runner/mne_data/chbmit/chb02_16.edf'.
+</pre></div>
+</div>
 </section>
 <section id="training-windows">
 <h2>Training windows<a class="headerlink" href="#training-windows" title="Link to this heading">#</a></h2>
@@ -848,7 +857,10 @@ breaking ties by fewer false alarms and then the higher threshold.</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Calibration (chb03)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Calibration (chb03)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb03/chb03_01.edf' to file '/home/runner/mne_data/chbmit/chb03_01.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb03/chb03_02.edf' to file '/home/runner/mne_data/chbmit/chb03_02.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb03/chb03_05.edf' to file '/home/runner/mne_data/chbmit/chb03_05.edf'.
+Calibration (chb03)
  threshold detected seizures  sensitivity    F1  hours  false alarms  false alarms per hour  false alarms per day
       0.50               2/2          1.0 0.667    3.0             2                  0.667                  16.0
       0.70               1/2          0.5 0.500    3.0             1                  0.333                   8.0
@@ -868,7 +880,11 @@ exercise illustrates the protocol and cannot establish clinical performance.</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Test (chb05)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Test (chb05)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb05/chb05_05.edf' to file '/home/runner/mne_data/chbmit/chb05_05.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb05/chb05_06.edf' to file '/home/runner/mne_data/chbmit/chb05_06.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb05/chb05_13.edf' to file '/home/runner/mne_data/chbmit/chb05_13.edf'.
+Downloading data from 'https://physionet.org/files/chbmit/1.0.0/chb05/chb05_16.edf' to file '/home/runner/mne_data/chbmit/chb05_16.edf'.
+Test (chb05)
  threshold detected seizures  sensitivity    F1  hours  false alarms  false alarms per hour  false alarms per day
        0.5               3/3          1.0 0.286    4.0            15                   3.75                  90.0
 </pre></div>
@@ -971,7 +987,7 @@ automated seizure detection algorithms. Epilepsia 66, 14-24.
 <a class="reference external" href="https://doi.org/10.1111/epi.17843">https://doi.org/10.1111/epi.17843</a></p>
 </aside>
 </aside>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 43.584 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 27.887 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-applied-examples-plot-seizure-alarm-chbmit-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/b62519e8914aeb07abafb8573ed05787/plot_seizure_alarm_chbmit.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_seizure_alarm_chbmit.ipynb</span></code></a></p>
@@ -988,6 +1004,7 @@ automated seizure detection algorithms. Epilepsia 66, 14-24.
 </section>
 
 
+  
 </div>
 
               
@@ -1114,6 +1131,7 @@ automated seizure detection algorithms. Epilepsia 66, 14-24.
   <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
 <script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
+    
     <script src="https://braindecode.org/versionwarning.js" defer></script>
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
